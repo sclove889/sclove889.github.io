@@ -1,0 +1,11 @@
+小C的一亩三分地
+
+Design prompt adapted from Personal Blog Website by VibeFather
+https://vibefather.ai/t/personal-blog-website
+Creative Commons Attribution-NonCommercial 4.0 International
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Adapted for a Chinese personal journal. The React implementation, Markdown essays and vector illustrations were created for this site.
+ 
+Newsreader, Inter and JetBrains Mono are self-hosted under the SIL Open Font License. See the accompanying license files.
+Lucide icons are distributed under the ISC License. See the accompanying license file.
