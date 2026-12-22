@@ -1,6 +1,6 @@
 export const readerLabels = {
   archive: '返回归档',
-  volume: (number: string) => '第 ' + number + ' 卷',
+  volume: (value: string) => /^[0-9IVXLCDMⅠ-Ⅿ]+$/i.test(value) ? '第 ' + value + ' 卷' : value,
   issue: (number: number) => 'No. ' + String(number).padStart(2, '0'),
   minutes: (number: number) => '阅读 ' + number + ' 分钟',
   by: '文 / ',

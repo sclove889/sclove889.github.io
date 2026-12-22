@@ -1,7 +1,7 @@
 ---
 slug: first-page
 title: 写在第一页
-volume: IV
+volume: 写在第一页
 issueNum: 1
 readingMins: 1
 tags: [随笔, 小站]

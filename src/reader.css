@@ -358,14 +358,14 @@
 .diagram-error .essay-code { margin-top: .5em; }
 
 /* Keep wide formulas scrollable without native scrollbar gutters in the text. */
-.math-block, .math-inline {
+.math-block, .math-inline, .equation-scroll {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   overflow-wrap: normal;
   scrollbar-width: none;
 }
-.math-block::-webkit-scrollbar, .math-inline::-webkit-scrollbar {
+.math-block::-webkit-scrollbar, .math-inline::-webkit-scrollbar, .equation-scroll::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
@@ -387,6 +387,33 @@
   line-height: 1.45;
 }
 .math-inline .katex { font-size: 1.08em; white-space: nowrap; }
+.equation-scroll { margin-block: 1.15em; }
+.equation-lines {
+  display: grid;
+  width: max-content;
+  margin-inline: auto;
+  gap: .65em;
+  text-align: start;
+}
+.equation-row {
+  display: flex;
+  align-items: baseline;
+  gap: .45em;
+  white-space: nowrap;
+}
+.equation-row + .equation-row { padding-inline-start: var(--equation-indent, 0px); }
+.equation-row > .math-block {
+  flex: none;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+}
+.equation-note {
+  flex: none;
+  color: var(--muted);
+  font-size: .9em;
+}
 .math-error {
   color: var(--link);
   font: .86em/1.65 var(--mono);

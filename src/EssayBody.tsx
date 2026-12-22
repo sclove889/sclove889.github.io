@@ -12,7 +12,7 @@ import { safeAddress } from './safeAddress'
 import Figure from './Figure'
 import ZoomImage from './ZoomImage'
 import Diagram from './Diagram'
-import Formula from './Formula'
+import Formula, { EquationGroup } from './Formula'
 import CodeBlock from './CodeBlock'
 
 const labels = content.reader
@@ -42,6 +42,24 @@ export function jumpTo(id: string) {
   target?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
 }
 
+function isDisplay(node: RootContent, markdown: string) {
+  const start = node.position?.start.offset
+  return start != null && markdown.startsWith('$$', start)
+}
+
+// A display formula can have a parenthesized explanation with its own math and references.
+function equationLine(node: RootContent, markdown: string) {
+  if (node.type === 'math') return { source: node.value, note: [] }
+  if (node.type !== 'paragraph') return
+  const [formula, ...note] = node.children
+  if (formula?.type !== 'inlineMath' || !isDisplay(formula, markdown)) return
+  const first = note[0]
+  if (first && first.type !== 'footnoteReference' &&
+    !(first.type === 'text' && /^\s*[（(]/.test(first.value))) return
+  if (note.some(n => n.type === 'break' || (n.type === 'text' && n.value.includes('\n')))) return
+  return { source: formula.value, note }
+}
+
 type EssayProps = { post: Post; parsed: ReturnType<typeof parseEssay> }
 
 export function EssayBody({ post, parsed }: EssayProps) {
@@ -63,8 +81,7 @@ export function EssayBody({ post, parsed }: EssayProps) {
       case 'math': return <Formula key={key} source={node.value} display/>
       case 'inlineMath': {
         // A single-line $$…$$ is also a display formula.
-        const start = node.position?.start.offset
-        const display = start != null && post.body.startsWith('$$', start)
+        const display = isDisplay(node, post.body)
         return <Formula key={key} source={node.value} display={display}/>
       }
       case 'inlineCode': return <code key={key}>{node.value}</code>
@@ -155,8 +172,35 @@ export function EssayBody({ post, parsed }: EssayProps) {
     }
   }
 
+  // Definitions are rendered elsewhere and don't interrupt a derivation.
+  const blocks = tree.children.filter(n => n.type !== 'definition' && n.type !== 'footnoteDefinition')
+  const body: ReactNode[] = []
+  for (let i = 0; i < blocks.length; i++) {
+    const first = equationLine(blocks[i], post.body)
+    if (!first) {
+      body.push(render(blocks[i], i))
+      continue
+    }
+    const rows = [first]
+    if (first.source.includes('=') && !first.source.includes('\\begin{')) {
+      while (i + rows.length < blocks.length) {
+        const next = equationLine(blocks[i + rows.length], post.body)
+        if (!next || !/^\s*=/.test(next.source)) break
+        rows.push(next)
+      }
+    }
+    if (rows.length === 1 && !first.note.length) {
+      body.push(render(blocks[i], i))
+      continue
+    }
+    body.push(<EquationGroup key={i} rows={rows.map(({source, note}) => ({
+      source, note: note.length ? note.map((n, k) => render(n, k)) : null,
+    }))}/>)
+    i += rows.length - 1
+  }
+
   return <>
-    <div className="essay-prose">{tree.children.map((node,i)=>render(node,i))}</div>
+    <div className="essay-prose">{body}</div>
     {notes.size > 0 && <section className="essay-notes" id="essay-notes" tabIndex={-1}>
       <h2>{labels.footnotes}</h2>
       <ol>{Array.from(notes,([id,note]) => <li key={id} id={'essay-note-'+id} value={Number(id)||undefined} tabIndex={-1}>
