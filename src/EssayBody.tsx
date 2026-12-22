@@ -12,7 +12,7 @@ import { safeAddress } from './safeAddress'
 import Figure from './Figure'
 import ZoomImage from './ZoomImage'
 import Diagram from './Diagram'
-import Formula, { EquationGroup } from './Formula'
+import Formula, { EquationGroup, MathRows } from './Formula'
 import CodeBlock from './CodeBlock'
 
 const labels = content.reader
@@ -47,11 +47,32 @@ function isDisplay(node: RootContent, markdown: string) {
   return start != null && markdown.startsWith('$$', start)
 }
 
+// Editors such as Typora protect leading tabs with a zero-width space.
+const indent = /^\u200b[ \t]+$/
+
+function inlineStep(node: RootContent | undefined, markdown: string) {
+  if (node?.type !== 'paragraph') return
+  const [label, formula] = node.children
+  if (label?.type !== 'text' || formula?.type !== 'inlineMath' || isDisplay(formula, markdown)) return
+  return { label: label.value, body: node.children.slice(1) }
+}
+
+function termKey(node: RootContent | undefined) {
+  if (node?.type !== 'paragraph' || node.children.length !== 3) return
+  const [a, factor, b] = node.children
+  if (a.type !== 'text' || factor.type !== 'inlineMath' || b.type !== 'text') return
+  const left = a.value.match(/^\u200b?[ \t]+([①-⑳])\s*\+\s*$/)?.[1]
+  const right = b.value.match(/^\s*·\s*([①-⑳])\s*$/)?.[1]
+  if (left && right) return { left, factor: factor.value, right }
+}
+
 // A display formula can have a parenthesized explanation with its own math and references.
 function equationLine(node: RootContent, markdown: string) {
   if (node.type === 'math') return { source: node.value, note: [] }
   if (node.type !== 'paragraph') return
-  const [formula, ...note] = node.children
+  const prefix = node.children[0]
+  const indented = prefix?.type === 'text' && indent.test(prefix.value)
+  const [formula, ...note] = indented ? node.children.slice(1) : node.children
   if (formula?.type !== 'inlineMath' || !isDisplay(formula, markdown)) return
   const first = note[0]
   if (first && first.type !== 'footnoteReference' &&
@@ -89,6 +110,13 @@ export function EssayBody({ post, parsed }: EssayProps) {
         const child = node.children[0]
         if (node.children.length === 1 && (child.type === 'image' || child.type === 'imageReference')) {
           return render(child,key,false,true)
+        }
+        if (node.children.some(n => n.type === 'text' && n.value.includes('\t'))) {
+          const separate = child.type === 'text' && !child.value.startsWith('\u200b')
+          return <p key={key} className={separate ? 'spaced-line tab-columns' : 'spaced-line'}>{node.children.map((n, i) => n.type === 'text'
+            ? n.value.split(/(\t| {2,})/).map((part,k) => /^[ \t]+$/.test(part)
+              ? <span className="source-gap" key={k}>{part}</span> : part)
+            : render(n, i))}</p>
         }
         return <p key={key}>{children()}</p>
       }
@@ -176,6 +204,29 @@ export function EssayBody({ post, parsed }: EssayProps) {
   const blocks = tree.children.filter(n => n.type !== 'definition' && n.type !== 'footnoteDefinition')
   const body: ReactNode[] = []
   for (let i = 0; i < blocks.length; i++) {
+    // Match the continuation to the rendered label even when fonts or zoom change.
+    const lead = inlineStep(blocks[i], post.body)
+    if (lead && /[：:]$/.test(lead.label)) {
+      const steps = [lead]
+      for (let j = i + 1; j < blocks.length; j++) {
+        const step = inlineStep(blocks[j], post.body)
+        if (!step || !indent.test(step.label)) break
+        steps.push(step)
+      }
+      if (steps.length > 1) {
+        body.push(<MathRows key={i} className="inline-steps">
+          {steps.map(({ body: [formula, ...rest] }, j) => <p key={j}>
+            <span className="step-start">
+              {j === 0 ? lead.label : <span aria-hidden="true" data-indent={lead.label}/>}
+              {render(formula, 0)}
+            </span>
+            {rest.map((n,k) => render(n,k+1))}
+          </p>)}
+        </MathRows>)
+        i += steps.length - 1
+        continue
+      }
+    }
     const first = equationLine(blocks[i], post.body)
     if (!first) {
       body.push(render(blocks[i], i))
@@ -193,10 +244,11 @@ export function EssayBody({ post, parsed }: EssayProps) {
       body.push(render(blocks[i], i))
       continue
     }
-    body.push(<EquationGroup key={i} rows={rows.map(({source, note}) => ({
+    const key = termKey(blocks[i + rows.length])
+    body.push(<EquationGroup key={i} termKey={key} rows={rows.map(({source, note}) => ({
       source, note: note.length ? note.map((n, k) => render(n, k)) : null,
     }))}/>)
-    i += rows.length - 1
+    i += rows.length - 1 + (key ? 1 : 0)
   }
 
   return <>

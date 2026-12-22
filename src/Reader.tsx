@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, List } from 'lucide-react'
 import { content, posts, type Post } from './content'
 import { parseEssay, EssayBody, jumpTo } from './EssayBody'
 import './reader.css'
@@ -42,18 +42,40 @@ function Related({ post }: { post: Post }) {
 
 function Contents({ sections }: { sections: ReturnType<typeof parseEssay>['sections'] }) {
   const bar = useRef<HTMLDivElement>(null)
-  const [current, setCurrent] = useState(sections[0]?.id)
+  const nav = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = useState(false)
+  const [current, setCurrent] = useState(0)
+
+  useEffect(() => {
+    if (!open) return
+    const dismiss = (e: Event) => {
+      if (e.target instanceof Node && !nav.current?.contains(e.target)) setOpen(false)
+    }
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggle.current?.focus({ preventScroll: true })
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
+
   useEffect(() => {
     const nodes = sections.map(s => document.getElementById(s.id)).filter((n): n is HTMLElement => n !== null)
     function track() {
       const end = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
       const ratio = Math.min(1, Math.max(0, window.scrollY / end))
       if (bar.current) bar.current.style.transform = 'scaleX(' + ratio + ')'
-      let selected = nodes[0]
-      for (const node of nodes) {
-        if (node.getBoundingClientRect().top <= window.innerHeight * 0.3 || window.scrollY >= end - 1) selected = node
-      }
-      setCurrent(selected?.id)
+      const line = Math.max(112, window.innerHeight * .3)
+      const next = nodes.findIndex(node => node.getBoundingClientRect().top > line)
+      setCurrent(next < 0 || window.scrollY >= end - 1 ? nodes.length - 1 : Math.max(0, next - 1))
     }
     const observer = new ResizeObserver(track)
     observer.observe(document.body)
@@ -66,21 +88,40 @@ function Contents({ sections }: { sections: ReturnType<typeof parseEssay>['secti
       window.removeEventListener('resize', track)
     }
   }, [sections])
+  const number = (n: number) => String(n).padStart(2, '0')
   return <>
     <div ref={bar} className="essay-progress" aria-hidden="true"/>
-    {sections.length > 0 && <nav aria-label={labels.contents} className="essay-toc">
-      <h2>{labels.contents}</h2>
-      {sections.map(({ id, text }) => <button key={id} aria-current={current === id ? 'location' : undefined} onClick={() => jumpTo(id)}>
-        {text}
-      </button>)}
-    </nav>}
+    <nav className="essay-toc" aria-label={labels.contents} ref={nav}>
+      <div className="toc-inner">
+        <div className="toc-bar">
+          <a className="essay-back" href="#/archive"><ArrowLeft size={15}/>{labels.archive}</a>
+          {sections.length > 0 &&
+            <button ref={toggle} className="toc-toggle" aria-expanded={open} aria-controls="toc-sections"
+              onClick={() => setOpen(!open)}>
+              <List size={17}/><span>{labels.contents}</span>
+              <span className="toc-count">{number(current+1)} <span>/ {number(sections.length)}</span></span>
+              <span className="toc-current">{sections[current]?.text}</span>
+              <ChevronDown size={15}/>
+            </button>}
+        </div>
+        <div id="toc-sections" className="toc-sections" hidden={!open}>
+          {sections.map(({ id, text }, i) => <button key={id} aria-current={current === i ? 'location' : undefined}
+            onClick={() => {
+              setOpen(false)
+              requestAnimationFrame(() => jumpTo(id))
+            }}>
+            <span aria-hidden="true">{number(i+1)}</span>{text}
+          </button>)}
+        </div>
+      </div>
+    </nav>
   </>
 }
 
 export default function Reader({ post, guide = false }: { post: Post; guide?: boolean }) {
   const parsed = useMemo(() => parseEssay(post.body), [post.body])
   return <div className="essay-reader">
-    <a className="essay-back" href="#/archive"><ArrowLeft size={15}/>{labels.archive}</a>
+    <Contents sections={parsed.sections}/>
     <div className="essay-spread">
       <article>
         <header className="essay-title">
@@ -94,7 +135,6 @@ export default function Reader({ post, guide = false }: { post: Post; guide?: bo
         <Series post={post}/>
         <EssayBody post={post} parsed={parsed}/>
       </article>
-      <Contents sections={parsed.sections}/>
     </div>
     {!guide && <Related post={post}/>}
   </div>

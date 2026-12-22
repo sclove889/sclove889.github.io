@@ -22,7 +22,7 @@ caption:
 
 策略定义：$\pi(a|s) = p(A_t = a | S_t = s)$
 
-t时刻状态为s时，选择各个动作的概率分布，叫策略
+​		t时刻状态为s时，选择各个动作的概率分布，叫策略
 
 轨迹定义：$\tau = (S_0, A_0, R_0, S_1, A_1, R_1, S_2, A_2, R_2, \cdots)$
 
@@ -44,7 +44,7 @@ $\gamma$：折扣因子(discount rate)
 
 另一种表现形式：$V_\pi(s) = \mathbb{E}_\pi [R_t + \gamma V_\pi(S_{t+1}) | S_t = s]$（贝尔曼期望方程（带状态值））
 
-$V_\pi(S_t) = \mathbb{E}_{\pi} [R_t + \gamma V_\pi(S_{t+1}) | S_t]$（贝尔曼期望方程（简写））
+​			     $V_\pi(S_t) = \mathbb{E}_{\pi} [R_t + \gamma V_\pi(S_{t+1}) | S_t]$（贝尔曼期望方程（简写））
 
 直观理解：当前状态的价值 =
 1. 当前这一步能拿到的即时奖励 $R_t$
@@ -134,7 +134,7 @@ show_animation(frames)
 
 状态转移概率定义：$p(s' | s, a)$
 
-处于状态 𝑠 并执行了行动 𝑎 ，那么转移到下一个状态 𝑠′ 的概率
+​		       	处于状态 𝑠 并执行了行动 𝑎 ，那么转移到下一个状态 𝑠′ 的概率
 
 马尔可夫性质：$p(s_t | s_{t-1}, a_{t-1}) = p(s_t | s_{t-1}, a_{t-1}, s_{t-2}, a_{t-2}, \cdots, s_0, a_0)$
 
@@ -144,19 +144,19 @@ show_animation(frames)
 
 回顾期望的定义：$\mathbb{E}[X] = \sum_x x p(x)$
 
-$\mathbb{E}[f(X)] = \sum_x f(x) p(x)$
+​			     $\mathbb{E}[f(X)] = \sum_x f(x) p(x)$
 
-$\mathbb{E}[X] = \mathbb{E}[\mathbb{E}[X|Y]]$：先固定 $Y$ 求 $X$ 的条件期望(本身是 $Y$ 的函数)，再对 $Y$ 求期望，结果等于直接求 $X$ 的无条件总期望：总平均 = 条件平均的平均
+​			     $\mathbb{E}[X] = \mathbb{E}[\mathbb{E}[X|Y]]$：先固定 $Y$ 求 $X$ 的条件期望(本身是 $Y$ 的函数)，再对 $Y$ 求期望，结果等于直接求 $X$ 的无条件总期望：总平均 = 条件平均的平均
 
-$\mathbb{E}[X|Y] = \mathbb{E}[\mathbb{E}[X|Y,Z]|Y]$：在给定 $Y$ 的条件下，如果中间多一个变量 $Z$，可以先求 $X$ 在给定 $Y,Z$ 下的条件期望，再在 $Y$ 条件下对 $Z$ 求期望，结果不变：条件平均 = 通过中间变量的条件平均
+​			     $\mathbb{E}[X|Y] = \mathbb{E}[\mathbb{E}[X|Y,Z]|Y]$：在给定 $Y$ 的条件下，如果中间多一个变量 $Z$，可以先求 $X$ 在给定 $Y,Z$ 下的条件期望，再在 $Y$ 条件下对 $Z$ 求期望，结果不变：条件平均 = 通过中间变量的条件平均
 
 ### 推导贝尔曼方程
 
 $$V_\pi(s) = \mathbb{E}_\pi [G_t | S_t = s]$$
 
-$$= \mathbb{E}_\pi [R_t | S_t = s] + \gamma \mathbb{E}_\pi [G_{t+1} | S_t = s]$$（期望的线性性质）
+​	  $$= \mathbb{E}_\pi [R_t | S_t = s] + \gamma \mathbb{E}_\pi [G_{t+1} | S_t = s]$$（期望的线性性质）
 
-①	   +$\gamma$       ·      ②
+​		        ①	   +$\gamma$       ·      ②
 
 ①：
 
@@ -180,21 +180,21 @@ $$= \mathbb{E}_\pi [R_t | S_t = s] + \gamma \mathbb{E}_\pi [G_{t+1} | S_t = s]$$
 
 $$\mathbb{E}_{\pi}[G_{t+1}\mid S_t=s] = \sum_{G_{t+1}} p(G_{t+1}\mid S_t=s)\cdot G_{t+1}$$（期望的定义）
 
-$$= \sum_{G_{t+1}} \left\{ \sum_{s'} p(G_{t+1}, S_{t+1}=s' \mid S_t=s) \right\} \cdot G_{t+1}$$（引入下一状态$s'$，边缘概率展开）
+​			      $$= \sum_{G_{t+1}} \left\{ \sum_{s'} p(G_{t+1}, S_{t+1}=s' \mid S_t=s) \right\} \cdot G_{t+1}$$（引入下一状态$s'$，边缘概率展开）
 
-$$= \sum_{G_{t+1}} \left\{ \sum_{s'} p(G_{t+1}\mid S_{t+1}=s', S_t=s) \cdot p(S_{t+1}=s'\mid S_t=s) \right\} \cdot G_{t+1}$$（条件概率公式：$p(A,B|C)=p(A|B,C)p(B|C)$）[^1]
+​			      $$= \sum_{G_{t+1}} \left\{ \sum_{s'} p(G_{t+1}\mid S_{t+1}=s', S_t=s) \cdot p(S_{t+1}=s'\mid S_t=s) \right\} \cdot G_{t+1}$$（条件概率公式：$p(A,B|C)=p(A|B,C)p(B|C)$）[^1]
 
 [^1]: 由条件概率定义：$$p(X,Y|Z)=\frac{p(X,Y,Z)}{p(Z)}$$       $$p(X|Y,Z)=\frac{p(X,Y,Z)}{p(Y,Z)}$$    所以$$p(X|Y,Z)p(Y|Z)=\frac{p(X,Y,Z)}{p(Y,Z)}\cdot \frac{p(Y,Z)}{p(Z)}=\frac{p(X,Y,Z)}{p(Z)}=p(X,Y|Z)$$
 
-$$= \sum_{G_{t+1}} \left\{ \sum_{s'} p(G_{t+1}\mid S_{t+1}=s') \cdot p(S_{t+1}=s'\mid S_t=s) \right\} \cdot G_{t+1}$$（马尔可夫性质简化）
+​			       $$= \sum_{G_{t+1}} \left\{ \sum_{s'} p(G_{t+1}\mid S_{t+1}=s') \cdot p(S_{t+1}=s'\mid S_t=s) \right\} \cdot G_{t+1}$$（马尔可夫性质简化）
 
-$$= \sum_{s'} p(S_{t+1}=s'\mid S_t=s) \left\{ \sum_{G_{t+1}} p(G_{t+1}\mid S_{t+1}=s') \cdot G_{t+1} \right\}$$（交换求和顺序，先对$G_{t+1}$求和、再对$s'$求和，把$p(S_{t+1}=s'\mid S_t=s)$提到外层）
+​			       $$= \sum_{s'} p(S_{t+1}=s'\mid S_t=s) \left\{ \sum_{G_{t+1}} p(G_{t+1}\mid S_{t+1}=s') \cdot G_{t+1} \right\}$$（交换求和顺序，先对$G_{t+1}$求和、再对$s'$求和，把$p(S_{t+1}=s'\mid S_t=s)$提到外层）
 
-$$= \sum_{s'} p(S_{t+1}=s'\mid S_t=s) \cdot \mathbb{E}_\pi[G_{t+1}\mid S_{t+1}=s']$$（大括号里正好是「已知$S_{t+1}=s'$时，$G_{t+1}$的期望」）
+​		       	$$= \sum_{s'} p(S_{t+1}=s'\mid S_t=s) \cdot \mathbb{E}_\pi[G_{t+1}\mid S_{t+1}=s']$$（大括号里正好是「已知$S_{t+1}=s'$时，$G_{t+1}$的期望」）
 
-$$= \sum_{s'} p(S_{t+1}=s'\mid S_t=s) v_\pi(s')$$（也就是状态价值函数的定义$v_\pi(s')=\mathbb{E}_\pi[G_{t+1}\mid S_{t+1}=s']$）
+​			       $$= \sum_{s'} p(S_{t+1}=s'\mid S_t=s) v_\pi(s')$$（也就是状态价值函数的定义$v_\pi(s')=\mathbb{E}_\pi[G_{t+1}\mid S_{t+1}=s']$）
 
-$$= \sum_{a,s'} \pi(a|s) p(s'|s,a) v_\pi(s')$$
+​			       $$= \sum_{a,s'} \pi(a|s) p(s'|s,a) v_\pi(s')$$
 
 ①+$\gamma$·②
 
@@ -206,16 +206,16 @@ $$\begin{aligned} v_{\pi}(s) &= \mathbb{E}_{\pi}[R_t \mid S_t=s] + \gamma \mathb
 
 $$V_\pi(S_t)=\mathbb{E}_{\pi}[G_t\mid S_t]$$
 
-$$=\mathbb{E}_{\pi}[R_t+\gamma G_{t+1}\mid S_t]$$
+​	    $$=\mathbb{E}_{\pi}[R_t+\gamma G_{t+1}\mid S_t]$$
 
-$$=\mathbb{E}_{\pi}[R_t\mid S_t]+\gamma\mathbb{E}_{\pi}[G_{t+1}\mid S_t]$$(期望的线性性质)
+​	    $$=\mathbb{E}_{\pi}[R_t\mid S_t]+\gamma\mathbb{E}_{\pi}[G_{t+1}\mid S_t]$$(期望的线性性质)
 
-$$=\mathbb{E}_{\pi}[R_t\mid S_t]+\gamma\,\mathbb{E}_{\pi}\Big[\underbrace{\mathbb{E}_{\pi}[G_{t+1}\mid S_{t+1}]}_{\text{内层}}\;\Big|\;S_t\Big]$$（全期望公式）[^2]
+​	    $$=\mathbb{E}_{\pi}[R_t\mid S_t]+\gamma\,\mathbb{E}_{\pi}\Big[\underbrace{\mathbb{E}_{\pi}[G_{t+1}\mid S_{t+1}]}_{\text{内层}}\;\Big|\;S_t\Big]$$（全期望公式）[^2]
 
 [^2]: 直观：要知道从 $t$ 看 $G_{t+1}$ 的期望，可以先看“假如下一状态是 $S_{t+1}$ 时期望多少”，再对 $S_{t+1}$ 按转移概率平均
 
-$$=\mathbb{E}_{\pi}[R_t\mid S_t]+\gamma\,\mathbb{E}_{\pi}[V_\pi(S_{t+1})\mid S_t]$$（因为价值函数定义就是内层）
+​	    $$=\mathbb{E}_{\pi}[R_t\mid S_t]+\gamma\,\mathbb{E}_{\pi}[V_\pi(S_{t+1})\mid S_t]$$（因为价值函数定义就是内层）
 
-$$=\mathbb{E}_{\pi}[R_t+\gamma V_\pi(S_{t+1})\mid S_t]$$（期望线性合并）
+​	    $$=\mathbb{E}_{\pi}[R_t+\gamma V_\pi(S_{t+1})\mid S_t]$$（期望线性合并）
 
 一个状态的价值 = 当前即时奖励期望 + 折扣后的下一状态价值的期望

@@ -48,6 +48,7 @@ const byNumber = (a: Post, b: Post) => b.issueNum - a.issueNum
 const originals = Object.values(published).map(raw => parsePost(raw,false)).sort(byNumber)
 export const posts = [...originals, ...Object.values(examples).map(raw => parsePost(raw,true)).sort(byNumber)]
 export const volumes = [...new Set(posts.map(p => p.volume))]
+  .sort((a, b) => Number(b === '前言') - Number(a === '前言'))
 export const topics = [...new Set(posts.flatMap(p => p.tags))]
 
 const hasSamples = posts.some(p => p.sample)

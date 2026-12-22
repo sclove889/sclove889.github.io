@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 // Keep the renderer and math fonts out of articles that don't contain formulas.
 async function loadKatex() {
@@ -42,6 +43,45 @@ export default function Formula({ source, display = false, grouped = false }: Fo
   return <span ref={target} className={display ? 'math-block' : 'math-inline'} tabIndex={display && !grouped ? 0 : undefined}/>
 }
 
+// Keep a whole calculation together. Mouse users also need a way to see its far end.
+export function MathRows({ className, children }: { className: string; children: ReactNode }) {
+  const viewport = useRef<HTMLDivElement>(null)
+  const [left, setLeft] = useState(false)
+  const [right, setRight] = useState(false)
+  useEffect(() => {
+    const el = viewport.current!
+    const update = () => {
+      setLeft(el.scrollLeft > 1)
+      setRight(el.scrollWidth - el.clientWidth - el.scrollLeft > 1)
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    for (const child of el.querySelectorAll(':scope > *, .math-block, .math-inline')) observer.observe(child)
+    el.addEventListener('scroll', update, { passive: true })
+    return () => {
+      observer.disconnect()
+      el.removeEventListener('scroll', update)
+    }
+  }, [])
+
+  function pan(direction: number) {
+    const el = viewport.current!
+    el.scrollBy({ left: direction * Math.round(el.clientWidth * .75),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
+
+  return <>
+    <div ref={viewport} className={className} role="group"
+      aria-label={left || right ? '公式，可左右滚动' : '公式'} tabIndex={left || right ? 0 : undefined}>
+      {children}
+    </div>
+    {(left || right) && <div className="math-pan">
+      <button disabled={!left} aria-label="向左查看公式" onClick={() => pan(-1)}><ArrowLeft size={16}/></button>
+      <button disabled={!right} aria-label="向右查看公式" onClick={() => pan(1)}><ArrowRight size={16}/></button>
+    </div>}
+  </>
+}
+
 // Ignore equal signs in conditions such as E[G | S = s] and in subscripts.
 function mainEquals(formula: HTMLElement) {
   let depth = 0
@@ -52,9 +92,42 @@ function mainEquals(formula: HTMLElement) {
   }
 }
 
+type TermKey = { left: string; factor: string; right: string }
+
+// Position the key from the actual KaTeX boxes, so font changes and panning keep both lines together.
+function KeyedTerms({ source, termKey }: { source: string; termKey: TermKey }) {
+  const block = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const formula = block.current!.querySelector<HTMLElement>('.math-block')!
+    const key = block.current!.querySelector<HTMLElement>('.term-key')!
+    const observer = new ResizeObserver(() => {
+      const atoms = [...formula.querySelectorAll('.katex-html > .base > :is(.mord, .mbin, .mopen, .mclose)')]
+      const sum = atoms.findIndex(atom => atom.classList.contains('mbin') && atom.textContent === '+')
+      if (sum < 1 || !atoms[sum+2]) return
+      const origin = key.getBoundingClientRect().left
+      const center = (from: number, to = from) =>
+        (atoms[from].getBoundingClientRect().left + atoms[to].getBoundingClientRect().right) / 2 - origin
+      const factor = center(sum+1)
+      const second = center(sum+2, atoms.length-1)
+      const positions = [center(0, sum-1), center(sum), factor, (factor+second)/2, second]
+      Array.from(key.children).forEach((child, i) => (child as HTMLElement).style.left = positions[i] + 'px')
+      key.classList.add('aligned')
+    })
+    observer.observe(formula)
+    return () => observer.disconnect()
+  }, [source])
+
+  return <span ref={block} className="term-block">
+    <Formula source={source} display grouped/>
+    <span className="term-key">
+      <span>{termKey.left}</span><span>+</span><Formula source={termKey.factor}/><span>·</span><span>{termKey.right}</span>
+    </span>
+  </span>
+}
+
 type EquationRow = { source: string; note: ReactNode }
 
-export function EquationGroup({ rows }: { rows: EquationRow[] }) {
+export function EquationGroup({ rows, termKey }: { rows: EquationRow[]; termKey?: TermKey }) {
   const group = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = group.current!
@@ -71,12 +144,14 @@ export function EquationGroup({ rows }: { rows: EquationRow[] }) {
     return () => observer.disconnect()
   }, [rows.length, rows[0].source])
 
-  return <div className="equation-scroll" role="group" aria-label="公式，可左右滚动" tabIndex={0}>
+  return <MathRows className="equation-scroll">
     <div className="equation-lines" ref={group}>
       {rows.map(({ source, note }, i) => <div key={i} className="equation-row">
-        <Formula source={source} display grouped/>
+        {termKey && i === rows.length - 1
+          ? <KeyedTerms source={source} termKey={termKey}/>
+          : <Formula source={source} display grouped/>}
         {note && <span className="equation-note">{note}</span>}
       </div>)}
     </div>
-  </div>
+  </MathRows>
 }
