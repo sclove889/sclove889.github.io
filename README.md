@@ -12,7 +12,7 @@
 | 上传 GIF 动图 | [直接上传 GIF](https://github.com/sclove889/sclove889.github.io/upload/main/public/images) · [查看写法](#gif) · [播放示例](https://sclove889.github.io/images/request-cycle.gif) |
 | 插图、画架构图、写公式和表格 | [在线示例与复制代码](https://sclove889.github.io/#/examples/diagrams) · [公式](#math) · [上传图片](#images) · [Mermaid](#mermaid) · [链接、表格和列表](#formatting) |
 | 找文章、改标题、改正文 | [正式文章目录](src/content/published/) |
-| 修改精选《强化学习简介》 | [编辑文章](https://github.com/sclove889/sclove889.github.io/edit/main/src/content/published/reinforcement-learning-an-introduction.md) |
+| 修改精选《写在第一页》 | [编辑文章](https://github.com/sclove889/sclove889.github.io/edit/main/src/content/published/first-page.md) |
 | 换精选、改简介、更新近况或社交账号 | [编辑 src/content.ts](https://github.com/sclove889/sclove889.github.io/edit/main/src/content.ts) |
 | 检查发布、查失败原因 | [Actions → Publish journal](https://github.com/sclove889/sclove889.github.io/actions/workflows/pages.yml) |
 | 找回删掉的文件，查看以前的版本 | [main 提交历史](https://github.com/sclove889/sclove889.github.io/commits/main/) |
@@ -278,7 +278,7 @@ sequenceDiagram
 2. 点文件右上角 **… → Delete file**。核对路径，填写提交说明，点 **Commit changes** 提交到 `main`。
 3. 等发布成功，在归档里搜索原标题确认下线。旧链接会显示文章归档，标签、系列、相关文章和 RSS 预览会重新计算。
 
-如果只剩一篇文章，首页仍显示精选，「最新文章」和「相关文章」会暂时隐藏。删除公开文件后，过去的提交仍可能包含原文。
+如果只剩一篇文章，它会同时出现在首页精选和「最新文章」里，文章页的「相关文章」会暂时隐藏。删除公开文件后，过去的提交仍可能包含原文。
 
 ### 恢复误删或改错的文章
 
@@ -293,12 +293,12 @@ sequenceDiagram
 
 打开[站点资料文件](https://github.com/sclove889/sclove889.github.io/edit/main/src/content.ts)，按 `Ctrl + F`（Mac 用 `⌘ + F`）搜索对应字段。这里编辑的是 TypeScript。只改引号里的文字，保留英文引号、逗号和方括号。中间需要引号时可以用中文的「」或“”。
 
-**换精选**。找到 `first: 'reinforcement-learning-an-introduction'`，把引号里的内容改为目标文章的 `slug`，例如 `first: 'my-first-ai-note'`。先发布该文章，再改精选。不要填文件名、完整网址或文章标题。
+**手动指定精选**时，找到 `first: 'first-page'`，把引号里的内容改为已发布文章的 `slug`，例如 `first: 'my-first-ai-note'`。目前置顶的是《写在第一页》，发布新文章不会替换它。
 
-- 精选固定显示在首页上方。其余文章按顺序显示在「最新文章」，最多六篇。
+- 「最新文章」在每次发布后自动按刊号 `issueNum` 从大到小排列，首页最多显示六篇，包含排在前六的精选文章。点击「查看归档」可以看到全部文章。修改旧文而保留刊号时，顺序不变。
 - 若指定文章不存在，首页会使用列表第一篇。精选封面优先使用 `cover`，留空或加载失败时使用 `figureKey`，两者都没填时使用 `bench`。`caption` 是图注，`excerpt` 是导语。单独填写 `cover` 不会把文章设为精选。
 
-**改近况**。找到 `now: {` 下的 `projects: [`。每行的第一个字符串是项目名称，第二个字符串是一句描述。首页「最近在折腾」取第一行，[近况页](https://sclove889.github.io/#/now)展示全部项目。把想展示的项目移到最前面，两处一起更新。
+**手动更新近况**时，在 `now: {` 下的 `projects: [` 里记录正在研究的主题或项目。每行的第一个字符串是名称，第二个字符串是一句描述。[近况页](https://sclove889.github.io/#/now)展示全部项目，首页「最近在折腾」自动取第一条。把想展示的项目移到最前面，发布后两处一起更新。发表博文不会自动改写近况。
 
 ```ts
 projects: [
@@ -345,7 +345,7 @@ projects: [
 | 遇到的问题 | 处理办法 |
 | --- | --- |
 | 找不到铅笔或新建按钮 | 确认已登录有写入权限的账号，分支是 `main`，当前页面是 GitHub 仓库内的文件或目录。 |
-| 新文章没有出现在首页 | 先到归档查标题。看文件是不是直接放在 `src/content/published/` 下、扩展名是否为小写 `.md`、刊号是否正确。精选不会在最新列表重复显示。 |
+| 新文章没有出现在首页 | 先到归档查标题。检查文件是否直接放在 `src/content/published/` 下、扩展名是否为小写 `.md`、刊号是否排在前六。精选也参与排序。 |
 | 自己的文章出现「示例」标签 | 检查路径。把文件从 `src/content/posts/` 移到 `src/content/published/`，保留 `slug`，不要在两边各留一份。 |
 | 文章点开后内容不对 | 检查有没有重复的 `slug`，或者是否更改过旧文的 `slug`。找不到的文章地址会显示文章归档。 |
 | Actions 中找不到刚才的提交 | 检查是否已经提交到 `main`，本地操作还要执行 `git push`。确认 Actions 已启用，且 [.github/workflows/pages.yml](.github/workflows/pages.yml) 还在。 |

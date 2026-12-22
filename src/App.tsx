@@ -110,11 +110,11 @@ function Home() {
         <h1 aria-label={c.brand}><Brand display/></h1>
         <p className="byline">{ui.byline}</p>
         {c.bio && <p className="bio">{c.bio}</p>}
-        {posts.length > 1 && <a className="text-link down" href="#latest" onClick={ev=>{
+        <a className="text-link down" href="#latest" onClick={ev=>{
           ev.preventDefault()
           document.getElementById('latest')?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
           document.getElementById('latest')?.focus({preventScroll:true})
-        }}><ArrowDownRight size={16}/>{home.latest}</a>}
+        }}><ArrowDownRight size={16}/>{home.latest}</a>
       </section>
       <article className="feature card">
         <FeaturedCover post={p}/>
@@ -125,7 +125,7 @@ function Home() {
         </div>
       </article>
     </div>
-    {posts.length > 1 && <div id="latest" tabIndex={-1}><Ledger title={home.latest} list={posts.filter(entry=>entry !== p).slice(0,6)} more/></div>}
+    <div id="latest" tabIndex={-1}><Ledger title={home.latest} list={posts.slice(0,6)} more/></div>
     <NowPreview/>
   </>
 }
