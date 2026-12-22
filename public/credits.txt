@@ -9,3 +9,4 @@ Adapted for a Chinese personal journal. The React implementation, Markdown essay
  
 Newsreader, Inter and JetBrains Mono are self-hosted under the SIL Open Font License. See the accompanying license files.
 Lucide icons are distributed under the ISC License. See the accompanying license file.
+Social platform marks via Simple Icons 16.41.0 (CC0 1.0). https://simpleicons.org/

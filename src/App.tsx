@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Copy, Crosshair, Moon, Rss, Search, Sun, X } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Copy, Crosshair, Moon, Rss, Search, Sun, X } from 'lucide-react'
 import { content as c, posts, topics, volumes, type Post } from './content'
 import { readerStorage, sizes, themes } from './data/readerStorage'
 import Figure from './Figure'
+import SocialLinks from './SocialLinks'
 import Reader from './Reader'
 
 const { links, home, ui, reader, archive } = c
@@ -65,24 +66,15 @@ function Ledger({ list, title, more=false }: { list:Post[]; title:string; more?:
   </section>
 }
 
-function Newsletter() {
-  const [joined,setJoined] = useState(readerStorage.subscribed)
-  const [error,setError] = useState(false)
-  function change(value:boolean) {
-    if (!readerStorage.setSubscription(value)) {setError(true); return}
-    setError(false)
-    setJoined(value)
-  }
-  return <section className="newsletter card">
-    <div><h2>{home.news}</h2><p>{home.note}</p></div>
-    <div aria-live="polite">
-      {joined ? <div className="flex items-center gap-2 flex-wrap"><Check size={17}/>{home.saved}<button className="text-link" onClick={()=>change(false)}>{home.reset}</button></div> :
-        <form onSubmit={e=>{ e.preventDefault(); change(true) }}>
-          <input required type="email" autoComplete="email" aria-label={home.field} placeholder={home.placeholder}/>
-          <button className="solid" type="submit">{home.submit}<ArrowRight size={16}/></button>
-        </form>}
-      <small>{error ? home.failed : home.privacy}</small>
+function NowPreview() {
+  const [project] = c.now.projects
+  return <section className="now-preview card" aria-labelledby="now-preview-title">
+    <div>
+      <div className="eyebrow">{home.progress}</div>
+      <h2 id="now-preview-title">{home.current}</h2>
+      {project ? <p><strong>{project[0]}</strong>{project[1]}</p> : <p>{c.now.intro}</p>}
     </div>
+    <a href={links.now} className="text-link">{home.seeNow}<ArrowRight size={16}/></a>
   </section>
 }
 
@@ -113,7 +105,7 @@ function Home() {
       </article>
     </div>
     {posts.length > 1 && <div id="latest" tabIndex={-1}><Ledger title={home.latest} list={posts.filter(entry=>entry !== p).slice(0,6)} more/></div>}
-    <Newsletter/>
+    <NowPreview/>
   </>
 }
 
@@ -184,13 +176,15 @@ function About({rss}: {rss:()=>void}) {
 
 function Now() {
   const n=c.now
+  const entries=(items: string[][], className: string) => items.map(([name,text]) =>
+    <div key={name} className={className}><h3>{name}</h3><p>{text}</p></div>
+  )
   return <section className="now">
     <PageHeading pre={n.season} {...n}/>
-    <h2>{n.building}</h2>
-    {n.projects.map(([name,text])=><div key={name} className="project"><h3>{name}</h3><p>{text}</p></div>)}
+    {n.projects.length > 0 && <><h2>{n.building}</h2>{entries(n.projects, 'project')}</>}
     <h2>{n.desk}</h2><p>{n.notes}</p>
     <h2>{n.reading}</h2>
-    {!n.shelf.length && <p>{n.empty}</p>}<div className="shelf grid sm:grid-cols-2 gap-3">{n.shelf.map(([name,text])=><div key={name} className="card"><h3>{name}</h3><p>{text}</p></div>)}</div>
+    {n.shelf.length ? <div className="shelf grid sm:grid-cols-2 gap-3">{entries(n.shelf, 'card')}</div> : <p>{n.empty}</p>}
   </section>
 }
 
@@ -258,7 +252,8 @@ export default function App() {
         current==='now'? <Now/> : post ? <Reader key={post.slug} post={post}/> : <Home/>}
     </main>
     <footer className="shell"><Logo/><p>{ui.footer}</p>
-      <button onClick={openFeed} className="text-link"><Rss size={14}/>{ui.feedName}</button>
+      <SocialLinks/>
+      <button onClick={openFeed} className="text-link footer-rss" title={ui.feed}><Rss size={14}/>{ui.feedName}</button>
       {links.template && <a href={links.template}>{ui.template}</a>}
     </footer>
     {feedOpen && <Feed close={()=>showFeed(false)}/>}

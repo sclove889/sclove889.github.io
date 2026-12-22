@@ -11,15 +11,12 @@ function read(key: string) {
 function save(key: string, value: string) {
   try {
     localStorage.setItem('shice.' + key, value)
-    return true
-  } catch { return false }
+  } catch { /* Reading preferences still work for this page. */ }
 }
 
 export const readerStorage = {
   theme: () => themes.find(t => t === read('theme')) ?? 'paper',
   size: () => sizes.find(t => t === read('size')) ?? 'md',
-  subscribed: () => read('subscription') === 'yes',
   setTheme: (t: Theme) => save('theme', t),
   setSize: (s: Size) => save('size', s),
-  setSubscription: (joined: boolean) => save('subscription', joined ? 'yes' : 'no')
 }

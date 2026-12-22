@@ -1,3 +1,7 @@
+import githubIcon from './icons/github.svg'
+import bilibiliIcon from './icons/bilibili.svg'
+import wechatIcon from './icons/wechat.svg'
+import redNoteIcon from './icons/xiaohongshu.svg'
 import { readerLabels } from './readerLabels'
 
 export interface Post {
@@ -69,9 +73,18 @@ export const content = {
   home: {
     kicker: 'An independent journal', feature: '本期精选', read: '阅读全文',
     latest: '最新文章', archive: '查看归档',
-    news: '来自书桌的信', note: '每月一封，没有追踪像素。', privacy: '仅在本机保存订阅状态，不会发送邮件。',
-    placeholder: 'you@example.com', field: '电子邮箱', submit: '订阅', reset: '取消订阅',
-    saved: '已在此浏览器记录订阅。', failed: '当前浏览器未允许保存设置。',
+    progress: 'Work in progress', current: '最近在折腾', seeNow: '看看我的近况',
+  },
+  social: {
+    label: '社交平台',
+    github: { label: 'GitHub', icon: githubIcon, href: 'https://github.com/sclove889' },
+    bilibili: { label: '哔哩哔哩（B 站）', icon: bilibiliIcon, href: 'https://space.bilibili.com/483321111' },
+    wechat: {
+      label: '微信公众号', icon: wechatIcon, name: '小C的一亩三分地',
+      hint: '在微信里搜索下方名称，选择「公众号」即可找到我。',
+      copy: '复制公众号名称', done: '已复制', manual: '请长按或选中名称复制', close: '关闭',
+    },
+    redNote: { label: '小红书', icon: redNoteIcon, href: 'https://www.xiaohongshu.com/user/profile/674a658d000000001d02d601' },
   },
   archive: {
     title: '文章归档', intro: '所有文章按卷收好。可以挑一个话题，也可以搜一句还记得的话。',
