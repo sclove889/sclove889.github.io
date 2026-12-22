@@ -357,26 +357,36 @@
 .diagram-error { margin-block: 1.5em; }
 .diagram-error .essay-code { margin-top: .5em; }
 
-.math-block {
-  display: block;
+/* Keep wide formulas scrollable without native scrollbar gutters in the text. */
+.math-block, .math-inline {
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  overflow-wrap: normal;
+  scrollbar-width: none;
+}
+.math-block::-webkit-scrollbar, .math-inline::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.math-block {
+  display: block;
   margin: 1.15em 0;
   padding: .4em .1em;
   text-align: center;
-  overflow-wrap: normal;
 }
 .math-block > .katex-display { margin: 0; min-width: max-content; }
 .math-inline {
   display: inline-block;
-  max-width: 100%;
+  width: max-content;
+  padding: .15em .1em;
+  margin-block: -.15em;
   vertical-align: middle;
-  overflow-x: auto;
-  overflow-wrap: normal;
   text-align: start;
   line-height: 1.45;
 }
-.math-inline .katex { font-size: 1.08em; }
+.math-inline .katex { font-size: 1.08em; white-space: nowrap; }
 .math-error {
   color: var(--link);
   font: .86em/1.65 var(--mono);

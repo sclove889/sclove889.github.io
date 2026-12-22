@@ -2,7 +2,7 @@
 slug: reinforcement-learning-an-introduction
 title: 强化学习简介
 volume: Ⅰ
-issueNum: 14
+issueNum: 2
 readingMins: 10
 tags: [强化学习, 学习笔记]
 series: 强化学习
