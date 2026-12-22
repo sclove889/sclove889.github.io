@@ -46,6 +46,18 @@ $$
 ![从 Markdown 到 GitHub Pages，一篇文章的发布路径](/images/blog-architecture.svg)
 ```
 
+## 插入 GIF 动图
+
+下面的动图演示浏览器发送请求、服务器返回数据的过程。点开大图，动画仍会播放。
+
+![一次请求与响应](/images/request-cycle.gif)
+
+[上传 GIF 到 GitHub](https://github.com/sclove889/sclove889.github.io/upload/main/public/images)，把文件提交到 `public/images/`。复制下面这行，把文件名和图注换成自己的。
+
+```md
+![一次请求与响应](/images/request-cycle.gif)
+```
+
 ## 用 Mermaid 画流程图
 
 假设给笔记库加一个问答功能，先检索相关段落，再让模型根据这些材料回答。调整流程时，改下方代码里的文字或箭头，图就会跟着变。
@@ -70,17 +82,19 @@ flowchart LR
 ```
 ````
 
-## 比较两种写法
+## 选哪种配图
 
 | 需求 | 推荐写法 | 修改方式 |
 | --- | --- | --- |
 | 手绘图、截图、排版精细的架构图 | SVG 或 PNG | 替换图片 |
+| 操作录屏、动态演示 | GIF | 替换动图 |
 | 经常调整的流程图、时序图 | Mermaid | 修改文字和箭头 |
 
 ```md
 | 需求 | 推荐写法 | 修改方式 |
 | --- | --- | --- |
 | 手绘图、截图、排版精细的架构图 | SVG 或 PNG | 替换图片 |
+| 操作录屏、动态演示 | GIF | 替换动图 |
 | 经常调整的流程图、时序图 | Mermaid | 修改文字和箭头 |
 ```
 

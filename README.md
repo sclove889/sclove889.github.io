@@ -9,6 +9,7 @@
 | 我想做什么 | 去哪里操作 |
 | --- | --- |
 | 写新文章 | [新建正式文章](https://github.com/sclove889/sclove889.github.io/new/main/src/content/published)，复制下方模板 |
+| 上传 GIF 动图 | [直接上传 GIF](https://github.com/sclove889/sclove889.github.io/upload/main/public/images) · [查看写法](#gif) · [播放示例](https://sclove889.github.io/images/request-cycle.gif) |
 | 插图、画架构图、写公式和表格 | [在线示例与复制代码](https://sclove889.github.io/#/examples/diagrams) · [公式](#math) · [上传图片](#images) · [Mermaid](#mermaid) · [链接、表格和列表](#formatting) |
 | 找文章、改标题、改正文 | [正式文章目录](src/content/published/) 或 [示例文章目录](src/content/posts/) |
 | 修改首页的《写在第一页》 | [编辑 first-page.md](https://github.com/sclove889/sclove889.github.io/edit/main/src/content/published/first-page.md) |
@@ -140,7 +141,7 @@ $$
 
 #### 上传自己的架构图、截图或照片
 
-1. 用 draw.io、Excalidraw 等工具画图后导出 SVG 或 PNG。线条和文字较多时优先选 SVG，想保留复杂样式可导出高清 PNG。照片可用 JPG 或 WebP，也支持 GIF。把可编辑的绘图源文件留在自己电脑上。
+1. 用 draw.io、Excalidraw 等工具画图后导出 SVG 或 PNG。线条和文字较多时优先选 SVG，想保留复杂样式可导出高清 PNG。照片可用 JPG 或 WebP，动图见[上传 GIF](#gif)。把可编辑的绘图源文件留在自己电脑上。
 2. 打开[图片目录](public/images/)，点 **Add file → Upload files**，或直接[上传图片](https://github.com/sclove889/sclove889.github.io/upload/main/public/images)。拖入 `agent-flow.svg`，点击 **Commit changes** 提交到 `main`。建议文件名只用小写英文、数字和短横线。
 3. 在自己的文章里单独写一行 `![智能体架构图](/images/agent-flow.svg)`，前后各空一行。**仓库里放在 `public/images/`，正文路径从 `/images/` 开始。** 方括号里写图片说明。文章的 `figureKey` 仍用于内置插图和首页封面。
 4. 保存文章，按第 6 节确认发布。GitHub 的 Markdown 预览可能找不到站点根目录下的图片，以上线后的博客页面为准。点图片或「放大」进入看图模式，用加减按钮缩放，拖动或滑动查看局部。电脑可按 `+`、`-`、`0` 和 `Esc` 放大、缩小、适应窗口和退出。
@@ -156,6 +157,24 @@ $$
 - 已有外部图片时，把括号里的路径换成能公开打开的 HTTPS 图片直链。网盘分享页、GitHub 文件浏览页和本机磁盘路径无法直接当图片使用。外链可能失效，重要插图建议保存在仓库里。
 - **替换图片**时，用同名文件覆盖会影响所有引用它的文章。只想改一篇时，上传新文件名，再改这一篇的图片路径。
 - **删除图片**时，先搜索文件名，删掉引用或改用其他图片，核对网站后再从图片目录里删除文件。`blog-architecture.svg` 也用于本手册和示例页。
+
+<a name="gif"></a>
+
+#### 上传 GIF 动图
+
+1. 登录 GitHub，打开[上传 GIF](https://github.com/sclove889/sclove889.github.io/upload/main/public/images)，拖入原始 `.gif` 文件，例如 `demo.gif`。点击 **Commit changes**，提交到 `main` 的 `public/images/` 目录。
+2. 在文章正文单独粘贴下面这行。把 `demo.gif` 换成实际文件名，大小写和扩展名也要一致。
+3. 将文章提交到 `main`。等[发布成功](#publish)后打开正文，点一下动图，检查放大后能否继续播放。
+
+```md
+![操作演示](/images/demo.gif)
+```
+
+[查看示例动图](https://sclove889.github.io/images/request-cycle.gif) · [在文章中试试放大](https://sclove889.github.io/#/examples/diagrams)
+
+- 网站保留原始 GIF，播放次数取决于文件本身。只播放一次时，检查导出设置是否选择了循环播放。
+- [GitHub 网页上传](https://docs.github.com/zh/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)每个文件上限为 25 MiB。动图较大时，建议先缩短时长、降低帧率或缩小尺寸，手机打开会更快。
+- 图片位置空白时，核对 `public/images/demo.gif` 是否已提交，正文使用 `/images/demo.gif`，不带 `public`。替换和删除方法与上节相同。
 
 <a name="mermaid"></a>
 
