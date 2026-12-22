@@ -11,8 +11,8 @@
 | 写新文章 | [新建正式文章](https://github.com/sclove889/sclove889.github.io/new/main/src/content/published)，复制下方模板 |
 | 上传 GIF 动图 | [直接上传 GIF](https://github.com/sclove889/sclove889.github.io/upload/main/public/images) · [查看写法](#gif) · [播放示例](https://sclove889.github.io/images/request-cycle.gif) |
 | 插图、画架构图、写公式和表格 | [在线示例与复制代码](https://sclove889.github.io/#/examples/diagrams) · [公式](#math) · [上传图片](#images) · [Mermaid](#mermaid) · [链接、表格和列表](#formatting) |
-| 找文章、改标题、改正文 | [正式文章目录](src/content/published/) 或 [示例文章目录](src/content/posts/) |
-| 修改首页的《写在第一页》 | [编辑 first-page.md](https://github.com/sclove889/sclove889.github.io/edit/main/src/content/published/first-page.md) |
+| 找文章、改标题、改正文 | [正式文章目录](src/content/published/) |
+| 修改精选《强化学习简介》 | [编辑文章](https://github.com/sclove889/sclove889.github.io/edit/main/src/content/published/reinforcement-learning-an-introduction.md) |
 | 换精选、改简介、更新近况或社交账号 | [编辑 src/content.ts](https://github.com/sclove889/sclove889.github.io/edit/main/src/content.ts) |
 | 检查发布、查失败原因 | [Actions → Publish journal](https://github.com/sclove889/sclove889.github.io/actions/workflows/pages.yml) |
 | 找回删掉的文件，查看以前的版本 | [main 提交历史](https://github.com/sclove889/sclove889.github.io/commits/main/) |
@@ -25,7 +25,7 @@
 
 1. 打开[正式文章目录](src/content/published/)，点击 **Add file → Create new file**。也可以点本页顶部的「新建文章」。
 2. 文件名填 `my-first-ai-note.md`。建议使用小写英文、数字和短横线，以小写 `.md` 结尾。每次发新文换一个文件名，直接放在这个目录下。
-3. 复制下面代码框里的全部文字，保留开头和中间的两行 `---`。换掉示例标题、摘要和正文。`14` 是示例刊号，发文前查一下已有最大刊号，再加一。
+3. 复制下面代码框里的全部文字，保留开头和中间的两行 `---`。换掉示例标题、摘要和正文。`15` 是示例刊号，发文前查一下已有最大刊号，再加一。
 4. 点击 **Preview** 粗看文字，切回 **Edit** 修改。GitHub 的预览与博客实际样式有差别。想在公开前检查真实版式，可按第 8 节在本地运行。
 5. 点击 **Commit changes…**，填写提交说明，例如「发布第一篇 AI 笔记」。选择直接提交到 `main`，再点 **Commit changes**。然后按第 6 节检查上线结果。
 
@@ -34,11 +34,12 @@
 slug: my-first-ai-note
 title: 我的第一篇 AI 笔记
 volume: IV
-issueNum: 14
+issueNum: 15
 readingMins: 3
 tags: [AI, 学习笔记]
 series:
 seriesPart: 0
+cover:
 figureKey: bench
 excerpt: 同一个问题，换一种提问方式，答案会有什么变化？
 caption: 工作台上的一台小终端。
@@ -65,14 +66,15 @@ caption: 工作台上的一台小终端。
 
 | 字段 | 填法及影响 |
 | --- | --- |
-| `slug` | 文章地址最后一段。全站唯一，包括示例文章。用小写英文、数字、短横线，不要用斜杠和空格。改标题时保留它，旧链接就能继续使用。 |
+| `slug` | 文章地址最后一段。全站唯一。用小写英文、数字、短横线，不要用斜杠和空格。改标题时保留它，旧链接就能继续使用。 |
 | `title` | 网页标题，正文无需再写一次大标题。 |
 | `volume` | 卷号，例如 `IV`。填 `V` 会新建第五卷。相同卷号的文章在归档中归为一组。 |
-| `issueNum` | 正整数刊号，例如 `14`。全站尽量不重复。正式文章优先于示例文章，同类文章按刊号从大到小排列。 |
+| `issueNum` | 正整数刊号，例如 `15`。全站尽量不重复。文章按刊号从大到小排列。 |
 | `readingMins` | 手填预计阅读分钟数，写数字 `3` 即可。 |
 | `tags` | 例如 `[AI, 学习笔记]`。至少留一个标签。使用相同的拼写和大小写，标签页会自动汇总。 |
 | `series`、`seriesPart` | 单篇文章留空系列名、序号填 `0`。连载文章填相同系列名，例如 `AI 入门`，序号依次填 `1`、`2`、`3`，阅读页自动生成导航。 |
-| `figureKey` | 选择内置插图。`press` 压书机、`train` 列车、`compass` 罗盘、`bench` 终端、`studio` 书桌。 |
+| `cover` | 可选的首页精选封面。例如把动图放到 `public/images/cartpole.gif`，写 `cover: /images/cartpole.gif`。也可以填 HTTPS 图片直链。封面完整显示，保留 GIF 动画。 |
+| `figureKey` | 用于正文内置插图和备用封面。`press` 压书机、`train` 列车、`compass` 罗盘、`bench` 终端、`studio` 书桌。 |
 | `excerpt` | 一两句摘要，用在首页、归档、阅读页和 RSS 预览中。 |
 | `caption` | 精选封面的图注。正文内置插图 `![](figure)` 的方括号留空时也会使用它。 |
 
@@ -143,7 +145,7 @@ $$
 
 1. 用 draw.io、Excalidraw 等工具画图后导出 SVG 或 PNG。线条和文字较多时优先选 SVG，想保留复杂样式可导出高清 PNG。照片可用 JPG 或 WebP，动图见[上传 GIF](#gif)。把可编辑的绘图源文件留在自己电脑上。
 2. 打开[图片目录](public/images/)，点 **Add file → Upload files**，或直接[上传图片](https://github.com/sclove889/sclove889.github.io/upload/main/public/images)。拖入 `agent-flow.svg`，点击 **Commit changes** 提交到 `main`。建议文件名只用小写英文、数字和短横线。
-3. 在自己的文章里单独写一行 `![智能体架构图](/images/agent-flow.svg)`，前后各空一行。**仓库里放在 `public/images/`，正文路径从 `/images/` 开始。** 方括号里写图片说明。文章的 `figureKey` 仍用于内置插图和首页封面。
+3. 在自己的文章里单独写一行 `![智能体架构图](/images/agent-flow.svg)`，前后各空一行。**仓库里放在 `public/images/`，正文路径从 `/images/` 开始。** 方括号里写图片说明。如果还想用这张图做首页精选封面，在文件开头写 `cover: /images/agent-flow.svg`。
 4. 保存文章，按第 6 节确认发布。GitHub 的 Markdown 预览可能找不到站点根目录下的图片，以上线后的博客页面为准。点图片或「放大」进入看图模式，用加减按钮缩放，拖动或滑动查看局部。电脑可按 `+`、`-`、`0` 和 `Esc` 放大、缩小、适应窗口和退出。
 
 仓库已有下面这张示例图，复制这行到文章就能试。
@@ -236,7 +238,7 @@ sequenceDiagram
 
 ## 2. 查找文章和源文件
 
-**知道标题或正文片段**时，打开[文章归档](https://sclove889.github.io/#/archive)，输入关键词。支持标题、摘要、正文、标签和显示的刊号，例如 `No. 01`。可以再点卷号、标签缩小范围。找不到时清空搜索框，选「全部卷」和「全部」。
+**知道标题或正文片段**时，打开[文章归档](https://sclove889.github.io/#/archive)，输入关键词。支持标题、摘要、正文、标签和显示的刊号，例如 `No. 14`。可以再点卷号、标签缩小范围。找不到时清空搜索框，选「全部卷」和「全部」。
 
 **知道网址**时，看 `#/post/` 后面的短名称。例如[《写在第一页》](https://sclove889.github.io/#/post/first-page) 的短名称是 `first-page`，文件就是 [first-page.md](src/content/published/first-page.md)。
 
@@ -245,7 +247,7 @@ sequenceDiagram
 | 目录 | 用途 |
 | --- | --- |
 | [src/content/published/](src/content/published/) | 自己正式发表的文章，署名 ShiCe。新文章都放这里。 |
-| [src/content/posts/](src/content/posts/) | 仅放带「示例」标记的演示文章。可以逐篇删除，不影响正式文章。 |
+| [src/content/examples/](src/content/examples/) | 独立写作指南。这里的内容不会出现在首页、归档和 RSS 中。 |
 
 <a name="change"></a>
 
@@ -257,20 +259,19 @@ sequenceDiagram
 2. 修改内容。修正错字只改正文，更换标题只改 `title`。若摘要、图注也需要变化，分别修改 `excerpt` 和 `caption`。正文里单独写过的图注要一并改。
 3. 点 **Commit changes…**，写清修改内容，提交到 `main`。发布成功后刷新原链接核对。
 
-### 删除一篇或全部示例
+### 删除一篇文章
 
-1. 打开[示例目录](src/content/posts/)或[正式目录](src/content/published/)。点进文件，先核对 `title` 和 `slug`。如果正是首页精选，建议先按第 4 节换好精选。
+1. 打开[正式目录](src/content/published/)。点进文件，先核对 `title` 和 `slug`。如果正是首页精选，建议先按第 4 节换好精选。
 2. 点文件右上角 **… → Delete file**。核对路径，填写提交说明，点 **Commit changes** 提交到 `main`。
-3. 想一次清空演示文章，可在**确认当前目录是 `src/content/posts/` 且里面全是示例后**，用目录菜单的 **Delete directory**。请保留 `src/content/published/` 和上级 `src/content/`。
-4. 等发布成功，在归档里搜索原标题确认下线。旧链接找不到对应文章时会跳到列表首篇，因此只看旧链接容易误判。标签、系列、相关文章和 RSS 预览会重新计算。
+3. 等发布成功，在归档里搜索原标题确认下线。旧链接会显示文章归档，标签、系列、相关文章和 RSS 预览会重新计算。
 
-删光示例后，空目录可能从 GitHub 消失。若只剩开场白，首页仍显示精选，「最新文章」和「相关文章」会暂时隐藏。删除公开文件后，过去的提交仍可能包含原文。
+如果只剩一篇文章，首页仍显示精选，「最新文章」和「相关文章」会暂时隐藏。删除公开文件后，过去的提交仍可能包含原文。
 
 ### 恢复误删或改错的文章
 
 1. 在[提交历史](https://github.com/sclove889/sclove889.github.io/commits/main/)里找到误操作，点开该提交，进入它的前一个版本（`parent` 旁边的短编号）。也可从仍存在的文件页点 **History** 找到正确版本。
 2. 点 **Browse files** 查看当时的文件，找到原路径，点 **Raw**，复制全部原文，包括两行 `---` 和所有字段。
-3. 回到当前 `main`。文件还在就用铅笔替换错误内容，文件已删就按原目录和原文件名重新创建，把原文粘回去。目录消失时可以从仓库根目录新建完整路径，例如 `src/content/posts/example.md`。
+3. 回到当前 `main`。文件还在就用铅笔替换错误内容，文件已删就按原目录和原文件名重新创建，把原文粘回去。目录消失时可以从仓库根目录新建完整路径，例如 `src/content/published/my-first-ai-note.md`。
 4. 提交恢复操作，检查原网址及归档。这样只恢复指定文件，期间其他文章的改动会保留。
 
 <a name="now"></a>
@@ -279,10 +280,10 @@ sequenceDiagram
 
 打开[站点资料文件](https://github.com/sclove889/sclove889.github.io/edit/main/src/content.ts)，按 `Ctrl + F`（Mac 用 `⌘ + F`）搜索对应字段。这里编辑的是 TypeScript。只改引号里的文字，保留英文引号、逗号和方括号。中间需要引号时可以用中文的「」或“”。
 
-**换精选**。找到 `first: 'first-page'`，把 `first-page` 改为目标文章的 `slug`，例如 `first: 'my-first-ai-note'`。先发布该文章，再改精选。不要填文件名、完整网址或文章标题。
+**换精选**。找到 `first: 'reinforcement-learning-an-introduction'`，把引号里的内容改为目标文章的 `slug`，例如 `first: 'my-first-ai-note'`。先发布该文章，再改精选。不要填文件名、完整网址或文章标题。
 
 - 精选固定显示在首页上方。其余文章按顺序显示在「最新文章」，最多六篇。
-- 若指定文章不存在，首页会使用列表第一篇。精选封面看目标文章的 `figureKey`、`caption`，导语看 `excerpt`。
+- 若指定文章不存在，首页会使用列表第一篇。精选封面优先使用 `cover`，留空或加载失败时使用 `figureKey`，两者都没填时使用 `bench`。`caption` 是图注，`excerpt` 是导语。单独填写 `cover` 不会把文章设为精选。
 
 **改近况**。找到 `now: {` 下的 `projects: [`。每行的第一个字符串是项目名称，第二个字符串是一句描述。首页「最近在折腾」取第一行，[近况页](https://sclove889.github.io/#/now)展示全部项目。把想展示的项目移到最前面，两处一起更新。
 
@@ -293,7 +294,7 @@ projects: [
 ],
 ```
 
-新增项目时在数组内补一整行，删除时删掉对应整行。若暂时没有项目，使用 `projects: [],`，首页改用 `now.intro` 的内容。近况里的「桌面上」对应 `notes`，书单对应 `shelf`。初始示例书单会随示例文章清空。写自己书单时可将 `shelf: !hasSamples ? [] : [` 改为 `shelf: [`，并把 `reading` 改成 `reading: '阅读清单',`。
+新增项目时在数组内补一整行，删除时删掉对应整行。若暂时没有项目，使用 `projects: [],`，首页改用 `now.intro` 的内容。近况里的「桌面上」对应 `notes`，书单对应 `shelf`。写自己书单时可将 `shelf: !hasSamples ? [] : [` 改为 `shelf: [`，并把 `reading` 改成 `reading: '阅读清单',`。
 
 <a name="social"></a>
 
@@ -333,7 +334,7 @@ projects: [
 | 找不到铅笔或新建按钮 | 确认已登录有写入权限的账号，分支是 `main`，当前页面是 GitHub 仓库内的文件或目录。 |
 | 新文章没有出现在首页 | 先到归档查标题。看文件是不是直接放在 `src/content/published/` 下、扩展名是否为小写 `.md`、刊号是否正确。精选不会在最新列表重复显示。 |
 | 自己的文章出现「示例」标签 | 检查路径。把文件从 `src/content/posts/` 移到 `src/content/published/`，保留 `slug`，不要在两边各留一份。 |
-| 文章点开后内容不对 | 检查有没有重复的 `slug`，或者是否更改过旧文的 `slug`。找不到的文章地址会回退到首篇。 |
+| 文章点开后内容不对 | 检查有没有重复的 `slug`，或者是否更改过旧文的 `slug`。找不到的文章地址会显示文章归档。 |
 | Actions 中找不到刚才的提交 | 检查是否已经提交到 `main`，本地操作还要执行 `git push`。确认 Actions 已启用，且 [.github/workflows/pages.yml](.github/workflows/pages.yml) 还在。 |
 | `build` 变红 | 打开报错的步骤，找到第一条错误及文件名。刚改过 `content.ts` 时，先检查漏掉的引号、英文逗号和括号。修正后重新提交。 |
 | `publish` 变红 | 查看发布步骤的报错。到 [Settings → Pages](https://github.com/sclove889/sclove889.github.io/settings/pages) 确认 Source 为 **GitHub Actions**。若最新一次只是临时网络失败，可点 **Re-run jobs → Re-run failed jobs**。 |

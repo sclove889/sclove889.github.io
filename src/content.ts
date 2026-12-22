@@ -15,6 +15,7 @@ export interface Post {
   tags: string[]
   series: string
   seriesPart: number
+  cover?: string
   figureKey: 'train' | 'press' | 'compass' | 'bench' | 'studio'
   excerpt: string
   caption: string
@@ -30,13 +31,13 @@ function parsePost(raw: string, sample: boolean): Post {
     const at = line.indexOf(':')
     return [line.slice(0,at).trim(), line.slice(at+1).trim().replace(/^(['"])(.*)\1$/, '$2')]
   }))
-  const { slug, title, volume, issueNum, readingMins, tags, series, seriesPart, figureKey, excerpt, caption } = fields
+  const { slug, title, volume, issueNum, readingMins, tags, series, seriesPart, cover, figureKey, excerpt, caption } = fields
   if (!slug || !title || !Number(issueNum) || !tags || !volume) throw new Error('Invalid post: ' + slug)
   return {
     sample, slug, title, volume, issueNum: Number(issueNum), readingMins: Number(readingMins),
     tags: tags.replace(/^\[|\]$/g,'').split(',').map(s => s.trim().replace(/['"]/g,'')),
     series: series || '', seriesPart: Number(seriesPart) || 0,
-    figureKey: figureKey as Post['figureKey'], excerpt, caption, body: match[2].trim()
+    cover, figureKey: (figureKey || 'bench') as Post['figureKey'], excerpt, caption, body: match[2].trim()
   }
 }
 // A reference page for the handbook, kept out of the archive, tags and RSS.
@@ -55,7 +56,7 @@ const author = 'ShiCe'
 const location = '中国'
 
 export const content = {
-  sample: '示例', sampleByline: '示例文章', first: 'first-page',
+  sample: '示例', sampleByline: '示例文章', first: 'reinforcement-learning-an-introduction',
   brand, author, location, bio: '我是 ShiCe，对世界保持好奇，对技术保持热情。喜欢把复杂的问题拆开研究，再用简单的语言讲给别人听。这里收录我的探索、实践，以及一路走来的思考。偶尔也聊聊技术之外的生活。',
   links: {
     home: '#/home', archive: '#/archive', tags: '#/tags', about: '#/about', now: '#/now',
@@ -102,7 +103,7 @@ export const content = {
     intro: '这里是「' + brand + '」。',
     paragraphs: [
       '我是 ' + author + '，在' + location + '。欢迎来我的一亩三分地坐坐。',
-      '这里是一处放文字的地方。首页放着开场白。' + (hasSamples ? '带有「示例」标记的是模板演示文章。' : '') + '归档按卷排列。如果你记得其中一句话，也可以直接在归档里搜。'
+      '这里是一处放文字的地方。' + (hasSamples ? '带有「示例」标记的是模板演示文章。' : '') + '归档按卷排列。如果你记得其中一句话，也可以直接在归档里搜。'
     ],
     caption: '另一张工作台。屏幕亮着，手边有书和一杯茶。',
     colophon: '关于本站', build: '文章以 Markdown 文件保存，插图用 SVG 绘制。中文使用设备自带黑体，西文字体随网页加载，阅读偏好只留在你的浏览器里。',
@@ -117,7 +118,7 @@ export const content = {
       ['把这个小站搭起来', '首页、归档和阅读页已经就位。右上角可以调节纸色和字号。'],
       ['整理文章', hasSamples ? '把《写在第一页》放进归档，给示例文章单独做了标记。' : '把文章按卷收好，给下一篇留个位置。'],
     ],
-    notes: hasSamples ? '一篇开场白，几页关于折纸、装订和排字的示例，还有下一篇的空白页。' : '一篇开场白，还有下一篇的空白页。',
+    notes: hasSamples ? '一篇开场白，几页关于折纸、装订和排字的示例，还有下一篇的空白页。' : '一篇开场白，一篇强化学习笔记，还有下一篇的空白页。',
     empty: '书单暂时留白。',
     shelf: !hasSamples ? [] : [
       ['纸张的纹路', '一本关于纸纤维、折痕和书脊的小册子。'],

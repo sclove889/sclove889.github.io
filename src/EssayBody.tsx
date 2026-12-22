@@ -8,6 +8,7 @@ import { toString } from 'mdast-util-to-string'
 import type { RootContent, Definition, FootnoteDefinition, Heading } from 'mdast'
 import type { ReactNode } from 'react'
 import { content, type Post } from './content'
+import { safeAddress } from './safeAddress'
 import Figure from './Figure'
 import ZoomImage from './ZoomImage'
 import Diagram from './Diagram'
@@ -39,19 +40,6 @@ export function jumpTo(id: string) {
   const target = document.getElementById(id)
   target?.focus({ preventScroll: true })
   target?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
-}
-
-// React renders text nodes directly. Only grant recognized links and images a URL.
-function safeAddress(source: string, image = false) {
-  if (!source) return ''
-  try {
-    const url = new URL(source, document.baseURI)
-    if (!image && url.protocol === 'mailto:') return url.href
-    if (url.protocol === 'https:' || (url.protocol === 'http:' && (!image || url.origin === location.origin))) {
-      return url.href
-    }
-  } catch { /* An invalid link remains readable as plain text. */ }
-  return ''
 }
 
 type EssayProps = { post: Post; parsed: ReturnType<typeof parseEssay> }

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Copy, Crosshair, Moon, Rss, Search, Sun, X } from 'lucide-react'
 import { content as c, diagramGuide, posts, topics, volumes, type Post } from './content'
 import { readerStorage, sizes, themes } from './data/readerStorage'
+import { safeAddress } from './safeAddress'
 import Figure from './Figure'
 import SocialLinks from './SocialLinks'
 import Reader from './Reader'
@@ -86,6 +87,19 @@ function NowPreview() {
   </section>
 }
 
+function FeaturedCover({ post }: { post: Post }) {
+  const src = safeAddress(post.cover || '', true)
+  const [failed, setFailed] = useState('')
+  return <figure>
+    <a href={links.post(post.slug)} aria-label={post.title}>
+      {src && failed !== src
+        ? <img src={src} alt="" referrerPolicy="no-referrer" onError={() => setFailed(src)}/>
+        : <Figure kind={post.figureKey}/>}
+    </a>
+    {post.caption && <figcaption>{post.caption}</figcaption>}
+  </figure>
+}
+
 function Home() {
   const p = posts.find(entry => entry.slug === c.first) ?? posts[0]
   if (!p) return <PageHeading title={c.brand} intro={ui.byline}/>
@@ -103,7 +117,7 @@ function Home() {
         }}><ArrowDownRight size={16}/>{home.latest}</a>}
       </section>
       <article className="feature card">
-        <figure><a href={links.post(p.slug)} aria-label={p.title}><Figure kind={p.figureKey}/></a><figcaption>{p.caption}</figcaption></figure>
+        <FeaturedCover post={p}/>
         <div className="spot-copy">
           <div className="spot-label"><strong>{home.feature}{p.sample && ' · '+c.sample}</strong><Meta p={p}/></div>
           <h2><a href={links.post(p.slug)}>{p.title}</a></h2>
@@ -237,8 +251,8 @@ export default function App() {
   let param = encoded
   try { param = decodeURIComponent(encoded) } catch { /* Ignore invalid URL fragments. */ }
   const guide=page==='examples' && param==='diagrams'
-  const current=guide?'post':(Object.hasOwn(c.nav,page) || page==='post')?page:'home'
-  const post=guide ? diagramGuide : posts.find(p=>p.slug===param) || posts[0]
+  const post=guide ? diagramGuide : posts.find(p=>p.slug===param)
+  const current=guide || page==='post' ? (post ? 'post' : 'archive') : Object.hasOwn(c.nav,page) ? page : 'home'
   useEffect(()=>{
     const go=()=>{route(location.hash);showFeed(false)}
     window.addEventListener('hashchange',go)

@@ -75,6 +75,7 @@ button, a, input, textarea {outline-offset:4px}
 .feature {padding:11px 11px 0}
 .feature figure a,.feature svg:not(.lucide),.about-grid figure svg{display:block;width:100%;border-radius:4px}
 .feature figure svg,.about-grid figure svg {aspect-ratio:2/1}
+.feature figure img {display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:white;border-radius:4px}
 figcaption {font:400 11px/1.55 var(--mono);color:var(--muted);padding:8px 2px 0;letter-spacing:.025em}
 .spot-copy {padding:21px 16px 24px}
 .spot-label,.spot-bottom,.ledger-top {display:flex;justify-content:space-between;align-items:center;gap:16px}
