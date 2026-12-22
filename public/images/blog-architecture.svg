@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 476" width="1120" height="476"
+     role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">一篇文章如何上线</title>
+  <desc id="description">把 Markdown 文章和图片提交到 GitHub 仓库的 main 分支。GitHub Actions 运行 Vite，将网站构建为 dist 目录中的静态文件，再发布到 GitHub Pages。读者用浏览器访问网站，由 React 显示文章。只有文章含 Mermaid 代码块时，浏览器才会加载绘图库。</desc>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M1 0V6" stroke="#1B1B1B" stroke-width="1.2"/>
+    </pattern>
+    <g id="arrow" fill="none" stroke="#E5533D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-27 0H25M16-8L26 0 16 8"/>
+    </g>
+    <g id="register" stroke="#E5533D" fill="none" stroke-width="1.7">
+      <circle r="10"/>
+      <path d="M-15 0H15M0-15V15"/>
+    </g>
+  </defs>
+  <rect width="1120" height="476" fill="#FBF8F1"/>
+  <g font-family="Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" fill="#1B1B1B">
+    <use href="#register" x="51" y="50"/>
+    <text x="84" y="62" font-size="34" font-weight="700" letter-spacing="1">一篇文章如何上线</text>
+    <text x="1082" y="57" font-size="18" text-anchor="end" fill="#5A564E">小C的一亩三分地　/　博客架构</text>
+    <path d="M36 94H1084" stroke="#BCB099"/>
+
+    <use href="#arrow" x="233" y="187"/>
+    <use href="#arrow" x="451" y="187"/>
+    <use href="#arrow" x="669" y="187"/>
+    <use href="#arrow" x="887" y="187"/>
+
+    <!-- A Markdown manuscript and a photographic print. -->
+    <g transform="translate(124 186)" stroke="#1B1B1B" stroke-linejoin="round" stroke-width="3.2">
+      <g transform="rotate(-8)">
+        <path d="M-51-48H7L27-27V50H-51Z"/>
+        <path d="M-56-54H3L22-34V44H-56Z" fill="#FBF8F1"/>
+        <path d="M3-54V-34H22Z" fill="#E5533D"/>
+        <path d="M-45-19V-41H-38L-31-30-24-41H-17V-19H-24V-31L-31-21-38-31V-19Z" stroke="none"/>
+        <path d="M-44-7H6M-44 4H-21M-44 15H-25M-44 26H-26" fill="none" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(7)">
+        <path d="M-14-8H62V46H-14Z"/>
+        <path d="M-18-13H58V41H-18Z" fill="#FBF8F1"/>
+        <circle cx="33" cy="1" r="8" fill="#E5533D" stroke="none"/>
+        <path d="M-10 25L8 3 23 19 36 10 50 25V32H-10Z" stroke="none"/>
+        <path d="M-5 26L8 11 14 17" stroke="#FBF8F1" stroke-width="1.5" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Build job, with a cut-paper check mark. -->
+    <g transform="translate(342 186)" stroke="#1B1B1B" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-58-40H58L63-33V43H-53L-58 38Z"/>
+      <rect x="-61" y="-46" width="117" height="83" rx="4" fill="#FBF8F1"/>
+      <path d="M-61-26H56"/>
+      <g stroke="none">
+        <circle cx="-49" cy="-36" r="3.3" fill="#E5533D"/>
+        <circle cx="-38" cy="-36" r="3.3"/>
+        <circle cx="-27" cy="-36" r="3.3"/>
+        <path d="M-54-20H49V30H-54Z"/>
+      </g>
+      <path d="M-39-6L-27 4-39 15M-18 14H-1" stroke="#FBF8F1" fill="none" stroke-width="4"/>
+      <circle cx="37" cy="29" r="24" fill="#E5533D"/>
+      <path d="M25 29L34 38 50 19" fill="none" stroke="#FBF8F1" stroke-width="4.5"/>
+      <path d="M32-56L36-65M46-53L55-61M59-45L68-48" stroke-width="2.5"/>
+    </g>
+
+    <!-- The build output. -->
+    <g transform="translate(560 186)" stroke="#1B1B1B" stroke-width="3.3" stroke-linejoin="round">
+      <path d="M-64 45V-41H-19L-8-29H57V45Z" fill="#E5533D"/>
+      <path d="M-52-28L24-55 45 5-32 25Z" fill="#FBF8F1"/>
+      <path d="M-41-24L38-44 54 10-26 31Z" fill="#FBF8F1"/>
+      <path d="M-32-31H44V23H-32Z" fill="#FBF8F1"/>
+      <path d="M-19-21H29M-19-14H21" stroke-width="2.3"/>
+      <path d="M-62 46L-51-4H65L54 46Z"/>
+      <path d="M-64 42L-54-8H63L53 42Z" fill="#FBF8F1"/>
+      <path d="M-61 40L-51-6H-39L-49 40Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M-34 33H41" stroke="#E5533D" stroke-width="2.6"/>
+      <text x="1" y="24" font-family="Consolas, monospace" font-size="26" font-weight="700" text-anchor="middle" stroke="none">dist/</text>
+    </g>
+
+    <!-- Hosting and the public web. -->
+    <g transform="translate(778 186)" stroke="#1B1B1B" stroke-width="3.3" stroke-linejoin="round">
+      <path d="M-37 34C-76 34-79-18-43-21C-32-66 29-64 36-26C80-27 77 34 43 34Z"/>
+      <path d="M-41 28C-80 28-82-23-47-26C-36-71 25-69 32-31C76-32 73 28 39 28Z" fill="#FBF8F1"/>
+      <path d="M-54 18Q-60 8-59 1L-55-11-48-15-53 4-47 13-39 18Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M-32-29Q-26-45-7-46" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <circle cx="5" cy="16" r="37" fill="#E5533D"/>
+      <g stroke="#FBF8F1" stroke-width="2.3" fill="none">
+        <ellipse cx="5" cy="16" rx="15" ry="33"/>
+        <path d="M-28 16H38M-23-1Q5 6 33-1M-23 33Q5 26 33 33M5-17V49"/>
+      </g>
+    </g>
+
+    <!-- The browser displays a two-column reading view. -->
+    <g transform="translate(996 186)" stroke="#1B1B1B" stroke-linejoin="round" stroke-width="3.3">
+      <rect x="-55" y="-46" width="110" height="81" rx="4"/>
+      <path d="M-49-40H49V29H-49Z" fill="#FBF8F1" stroke="none"/>
+      <path d="M-49-26H49" stroke-width="2"/>
+      <g stroke="none">
+        <circle cx="-42" cy="-33" r="2.6" fill="#E5533D"/>
+        <circle cx="-33" cy="-33" r="2.6"/>
+        <circle cx="-24" cy="-33" r="2.6"/>
+        <path d="M-39-17H19V-11H-39Z"/>
+        <path d="M-39-4H-17V18H-39Z" fill="#E5533D"/>
+        <path d="M-37 16L-31 8-26 13-23 9-19 16Z" fill="#FBF8F1"/>
+      </g>
+      <path d="M-11-2H19M-11 5H19M-11 12H19M-11 19H9M29-14H39M29-7H39M29 0H37" stroke-width="2.2"/>
+      <path d="M-55 35H55L69 44 65 49H-65L-69 44Z" fill="#FBF8F1"/>
+      <path d="M-68 44H68M-12 39H12" stroke-width="2"/>
+      <path d="M32 6L63 18 52 23 61 36 54 41 44 27 37 36Z" fill="#E5533D" stroke-width="2.5"/>
+    </g>
+
+    <g text-anchor="middle">
+      <g font-weight="700" font-size="23">
+        <text x="124" y="289">GitHub 仓库</text>
+        <text x="342" y="289">GitHub Actions</text>
+        <text x="560" y="289">静态文件</text>
+        <text x="778" y="289">GitHub Pages</text>
+        <text x="996" y="289">读者的浏览器</text>
+      </g>
+      <g fill="#5A564E" font-size="18">
+        <text x="124" y="324">Markdown 文章和图片</text>
+        <text x="124" y="351">提交到 main 分支</text>
+        <text x="342" y="324">自动运行 Vite</text>
+        <text x="342" y="351">构建网站</text>
+        <text x="560" y="324">网页、脚本和图片</text>
+        <text x="560" y="351">写入 dist 目录</text>
+        <text x="778" y="324">发布网站</text>
+        <text x="778" y="351">提供公开网址</text>
+        <text x="996" y="324">访问网址</text>
+        <text x="996" y="351">由 React 显示文章</text>
+      </g>
+    </g>
+    <rect x="36" y="387" width="1048" height="65" rx="6" fill="#F3EDE0"/>
+    <g transform="translate(78 419)" stroke="#1B1B1B" stroke-width="2" stroke-linejoin="round">
+      <path d="M-12 7V0H12V7M0 0V-10" fill="none"/>
+      <rect x="-7" y="-16" width="14" height="9" rx="1" fill="#E5533D"/>
+      <rect x="-19" y="7" width="14" height="9" rx="1" fill="#FBF8F1"/>
+      <rect x="5" y="7" width="14" height="9" rx="1" fill="#FBF8F1"/>
+    </g>
+    <text x="117" y="427" font-size="20" font-weight="700">按需绘图</text>
+    <path d="M219 406V434" stroke="#BCB099"/>
+    <text x="242" y="427" font-size="20">只有文章里有 Mermaid 代码块时，浏览器才会加载绘图库，把代码画成图。</text>
+  </g>
+</svg>

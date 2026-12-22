@@ -9,13 +9,14 @@
 | 我想做什么 | 去哪里操作 |
 | --- | --- |
 | 写新文章 | [新建正式文章](https://github.com/sclove889/sclove889.github.io/new/main/src/content/published)，复制下方模板 |
+| 插图、画架构图、写公式和表格 | [在线示例与复制代码](https://sclove889.github.io/#/examples/diagrams) · [公式](#math) · [上传图片](#images) · [Mermaid](#mermaid) · [链接、表格和列表](#formatting) |
 | 找文章、改标题、改正文 | [正式文章目录](src/content/published/) 或 [示例文章目录](src/content/posts/) |
 | 修改首页的《写在第一页》 | [编辑 first-page.md](https://github.com/sclove889/sclove889.github.io/edit/main/src/content/published/first-page.md) |
 | 换精选、改简介、更新近况或社交账号 | [编辑 src/content.ts](https://github.com/sclove889/sclove889.github.io/edit/main/src/content.ts) |
 | 检查发布、查失败原因 | [Actions → Publish journal](https://github.com/sclove889/sclove889.github.io/actions/workflows/pages.yml) |
 | 找回删掉的文件，查看以前的版本 | [main 提交历史](https://github.com/sclove889/sclove889.github.io/commits/main/) |
 
-**手册目录**　[新增](#add) · [查询](#find) · [修改、删除、恢复](#change) · [精选与近况](#now) · [个人资料与社交账号](#social) · [发布](#publish) · [排错](#help) · [本地操作](#local)
+**手册目录**　[新增](#add) · [图文与公式](#rich) · [查询](#find) · [修改、删除、恢复](#change) · [精选与近况](#now) · [个人资料与社交账号](#social) · [发布](#publish) · [排错](#help) · [本地操作](#local)
 
 <a name="add"></a>
 
@@ -72,11 +73,11 @@ caption: 工作台上的一台小终端。
 | `series`、`seriesPart` | 单篇文章留空系列名、序号填 `0`。连载文章填相同系列名，例如 `AI 入门`，序号依次填 `1`、`2`、`3`，阅读页自动生成导航。 |
 | `figureKey` | 选择内置插图。`press` 压书机、`train` 列车、`compass` 罗盘、`bench` 终端、`studio` 书桌。 |
 | `excerpt` | 一两句摘要，用在首页、归档、阅读页和 RSS 预览中。 |
-| `caption` | 精选封面的图注。正文插图的方括号留空时也会使用它。 |
+| `caption` | 精选封面的图注。正文内置插图 `![](figure)` 的方括号留空时也会使用它。 |
 
 ### 正文写法
 
-编辑器支持常用 Markdown 的一部分。每个段落、标题、引用、插图、代码块和脚注之间都留一行空白。可以直接复制下面需要的部分。
+文章正文使用 Markdown。每个段落、标题、引用、插图、代码块和脚注之间都留一行空白。可以直接复制下面需要的部分。
 
 ````md
 ## 二级标题会进入文章目录
@@ -95,8 +96,122 @@ console.log('Hello, ShiCe!')
 ````
 
 - 不需要正文插图时，删掉 `![](figure)` 那一行。首页精选仍会显示封面。
-- `![图注](figure)` 使用本篇的 `figureKey`。普通图片地址、Markdown 超链接、表格和列表目前没有专门的渲染支持，可能直接显示原始标记。
+- `![图注](figure)` 使用本篇的 `figureKey`。想使用自己的图片，按[下方说明](#images)换成图片路径。
 - 写代码时，把语言名接在开头的三个反引号后面。读者可以点「复制代码」。每条脚注的编号与正文引用一一对应。
+
+<a name="rich"></a>
+
+### 写技术文章
+
+打开[图文与公式示例页](https://sclove889.github.io/#/examples/diagrams)，可以对照实际效果，点「复制代码」直接粘进自己的文章。也可以[查看整页 Markdown](https://github.com/sclove889/sclove889.github.io/blob/main/src/content/examples/diagrams.md?plain=1)。示例页公开可访问，独立于首页、归档、标签和 RSS。以下写法用于两行 `---` 之后的文章正文。
+
+<a name="math"></a>
+
+#### 数学公式
+
+行内公式用一对 `$`，独立公式用两行 `$$` 包住。下面的状态价值函数可以整段复制。直接写 LaTeX，命令前用一个反斜杠。
+
+```md
+从状态 $s$ 出发，按策略 $\pi$ 行动，期望回报记作 $V^\pi(s)$。
+
+$$
+V^{\pi}(s) = \mathbb{E}_{\pi}\left[
+  \sum_{t=0}^{\infty} \gamma^t r_t
+  \mid s_0 = s
+\right]
+$$
+```
+
+- 独立公式也可以写在语言名为 `math` 的代码块里。手机上遇到超宽的独立公式，在公式区域左右滑动。
+- 常见的分数 `$\frac{a}{b}$`、上下标 `$x_i^2$`、求和、积分和矩阵都可以直接写。多行推导用下面的 `aligned` 环境，`&` 标记对齐位置，`\\` 换行。
+- 单独表示货币时写 `\$`，例如 `\$10`。展示公式源码时，用行内代码或 `md` 代码块把它包住。
+- 本站用 KaTeX 排版。公式显示为源码时，检查美元符号、花括号是否配对，以及命令是否在 [KaTeX 支持列表](https://katex.org/docs/supported.html)中。完整 LaTeX 文档、导言区和自定义宏包不能直接粘到正文里。
+
+```md
+$$
+\begin{aligned}
+(a+b)^2 &= (a+b)(a+b) \\
+        &= a^2 + 2ab + b^2
+\end{aligned}
+$$
+```
+
+<a name="images"></a>
+
+#### 上传自己的架构图、截图或照片
+
+1. 用 draw.io、Excalidraw 等工具画图后导出 SVG 或 PNG。线条和文字较多时优先选 SVG，想保留复杂样式可导出高清 PNG。照片可用 JPG 或 WebP，也支持 GIF。把可编辑的绘图源文件留在自己电脑上。
+2. 打开[图片目录](public/images/)，点 **Add file → Upload files**，或直接[上传图片](https://github.com/sclove889/sclove889.github.io/upload/main/public/images)。拖入 `agent-flow.svg`，点击 **Commit changes** 提交到 `main`。建议文件名只用小写英文、数字和短横线。
+3. 在自己的文章里单独写一行 `![智能体架构图](/images/agent-flow.svg)`，前后各空一行。**仓库里放在 `public/images/`，正文路径从 `/images/` 开始。** 方括号里写图片说明。文章的 `figureKey` 仍用于内置插图和首页封面。
+4. 保存文章，按第 6 节确认发布。GitHub 的 Markdown 预览可能找不到站点根目录下的图片，以上线后的博客页面为准。点图片或「放大」进入看图模式，用加减按钮缩放，拖动或滑动查看局部。电脑可按 `+`、`-`、`0` 和 `Esc` 放大、缩小、适应窗口和退出。
+
+仓库已有下面这张示例图，复制这行到文章就能试。
+
+```md
+![从 Markdown 到 GitHub Pages，一篇文章的发布路径](/images/blog-architecture.svg)
+```
+
+![从 Markdown 到 GitHub Pages，一篇文章的发布路径](public/images/blog-architecture.svg)
+
+- 已有外部图片时，把括号里的路径换成能公开打开的 HTTPS 图片直链。网盘分享页、GitHub 文件浏览页和本机磁盘路径无法直接当图片使用。外链可能失效，重要插图建议保存在仓库里。
+- **替换图片**时，用同名文件覆盖会影响所有引用它的文章。只想改一篇时，上传新文件名，再改这一篇的图片路径。
+- **删除图片**时，先搜索文件名，删掉引用或改用其他图片，核对网站后再从图片目录里删除文件。`blog-architecture.svg` 也用于本手册和示例页。
+
+<a name="mermaid"></a>
+
+#### 直接用 Mermaid 画图
+
+把下面整段复制到文章里，保留首尾两行反引号。修改双引号里的名称或箭头关系，保存后会自动重新绘图。`LR` 表示从左到右，改为 `TD` 就从上往下画。图可以点开放大。
+
+````md
+```mermaid
+flowchart LR
+    A["读者提问"] --> B["问答服务"]
+    B -->|检索| C[("笔记库")]
+    C -->|相关段落| B
+    B -->|问题和段落| D["语言模型"]
+    D --> E["带出处的回答"]
+```
+````
+
+接口调用顺序适合用时序图。
+
+````md
+```mermaid
+sequenceDiagram
+    读者->>问答服务: 提交问题
+    问答服务->>笔记库: 查找相关段落
+    笔记库-->>问答服务: 返回段落
+    问答服务-->>读者: 返回回答和出处
+```
+````
+
+如果图表位置出现提示和源码，先检查第一行的 `mermaid`、结尾三个反引号和图中的括号、箭头，再参考 [Mermaid 流程图语法](https://mermaid.js.org/syntax/flowchart.html)。一篇文章可以放多张图。
+
+<a name="formatting"></a>
+
+#### 超链接、表格和列表
+
+复制需要的段落即可。嵌套列表要保留缩进，表头下一行的短横线要保留。外部网页会在新标签页打开，站内链接例如 `#/archive` 会在当前页面跳转。表格过宽时可以左右滑动。
+
+```md
+[我的 GitHub](https://github.com/sclove889) · [文章归档](#/archive) · [写在第一页](#/post/first-page)
+
+| 模块 | 作用 | 状态 |
+| --- | --- | --- |
+| 检索 | 找到相关片段 | 已完成 |
+| 回答 | 整理并引用资料 | 测试中 |
+
+1. 准备材料
+2. 编写正文
+   - 插入图片
+   - 核对公式
+
+- [x] 校对标题
+- [ ] 用手机复查排版
+```
+
+任务列表的勾选状态由 Markdown 决定。把 `[ ]` 改成 `[x]` 并提交即可更新。正文中的原始 HTML 会按文本显示。
 
 <a name="find"></a>
 
@@ -239,7 +354,7 @@ git commit -m "发布第一篇 AI 笔记"
 git push origin main
 ```
 
-- 构建失败就先停下排错。需要同时提交多篇文章时，在 `git add --` 后列出所有目标文件路径，空格分隔。改了精选或资料就加上 `src/content.ts`。
+- 构建失败就先停下排错。需要同时提交多篇文章时，在 `git add --` 后列出所有目标文件路径，空格分隔。新增了插图就加上 `public/images/实际文件名`，改了精选或资料就加上 `src/content.ts`。
 - 在本地删除文件后，同样用 `git add -- 原文件路径` 记录这次删除。先检查 `git diff --cached`，只提交准备公开的内容。
 - 如果 Git 提示远端有更新，先确认网页上有无新提交，保留自己的修改再同步。不要强制推送。
 - `dist/` 是构建产物，`node_modules/` 是依赖目录。两者都无需手动上传。推送后执行第 6 节的检查。

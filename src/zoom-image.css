@@ -1,0 +1,93 @@
+.zoom-trigger {
+  display: block;
+  position: relative;
+  width: 100%;
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+}
+.essay-reader button.zoom-trigger, button.zoom-trigger { cursor: zoom-in; }
+.zoom-trigger > img {
+  width: 100%;
+  max-height: min(64svh, 560px);
+  object-fit: contain;
+  display: block;
+}
+.zoom-trigger > span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  height: 22px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font: 500 12px/1.5 var(--sans);
+  padding: 0 4px;
+  color: var(--link);
+  background: var(--paper);
+  border-radius: 3px;
+}
+.zoom-trigger:is(:hover,:focus-visible) > span { text-decoration: underline; }
+button.zoom-trigger > span > svg, .zoom-fallback[role] > svg { width: 18px; height: 18px; flex: none; }
+/* Reserve room for the zoom control below the artwork, away from labels. */
+.essay-prose :is(.article-image, .mermaid-figure) { position: relative; }
+.essay-prose figure .zoom-trigger { position: static; overflow: visible; }
+.essay-prose figure .zoom-trigger:last-child { margin-bottom: 30px; }
+.essay-prose :is(.article-image, .mermaid-figure) figcaption {
+  min-height: 30px;
+  padding: 9px 4px 0;
+  margin-right: 58px;
+}
+.essay-prose figure .zoom-trigger > span { background: transparent; }
+.zoom-fallback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 16px;
+  font: 400 14px/1.5 var(--sans);
+  color: var(--muted);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+dialog.zoom-dialog {
+  width: calc(100% - 48px);
+  height: calc(100dvh - 48px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 16px 64px #18161140;
+  font: 500 14px/1.5 var(--sans);
+}
+.zoom-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr);
+}
+.zoom-dialog::backdrop { background: #151413bf; }
+.zoom-bar { display: flex; align-items: center; gap: 4px; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.zoom-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; margin-inline: 6px; }
+.zoom-level { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+.zoom-bar button { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px; outline-offset: -2px; }
+.zoom-bar button:disabled { opacity: .4; cursor: default; }
+.zoom-bar button:enabled:hover { color: var(--link); background: var(--card); }
+.zoom-bar button:last-child { margin-left: 8px; }
+.zoom-stage {
+  container-type: size;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--card);
+  outline-offset: -2px;
+}
+.zoom-stage img { max-width: none; flex: none; align-self: flex-start; margin: auto; user-select: none; background: white; }
+.zoom-stage img:active { cursor: grabbing !important; }
+@media (max-width: 600px), (max-height: 480px) {
+  dialog.zoom-dialog { width: calc(100% - 16px); height: calc(100dvh - 16px); }
+  .zoom-bar { gap: 0; padding: 4px; }
+  .zoom-bar button { width: 44px; height: 44px; }
+  .zoom-bar button:last-child { margin-left: auto; }
+  .zoom-title { font-size: 12px; margin-inline: 4px; }
+  .zoom-level { min-width: 44px; font-size: 13px; }
+}

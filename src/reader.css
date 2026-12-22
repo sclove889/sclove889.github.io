@@ -98,7 +98,7 @@
   text-align: justify;
 }
 .essay-prose > p { margin-block: .92em; }
-.essay-prose > p:first-child::first-letter {
+.essay-prose > p:first-child:not(:has(> :is(.math-inline,.math-block):first-child))::first-letter {
   color: var(--link);
   font-size: 3.2em;
   float: left;
@@ -128,7 +128,7 @@
   border-radius: 8px;
   background: var(--card);
 }
-.essay-prose figure svg { width: 100%; height: auto; display: block; border-radius: 4px; }
+.essay-prose figure > svg { width: 100%; height: auto; display: block; border-radius: 4px; }
 .essay-prose figcaption {
   text-align: start;
   padding: 8px 4px 2px;
@@ -273,7 +273,7 @@
   .essay-spread { margin-top: 20px; }
   .essay-series { gap: 10px; }
   .essay-series a { padding-block: 7px; }
-  .essay-prose { margin-top: 24px; }
+  .essay-prose { margin-top: 24px; text-align: start; }
   .essay-prose blockquote { padding: 15px 17px; }
   .essay-prose h2 { margin-top: 32px; }
   .essay-prose figure { padding: 6px; }
@@ -286,3 +286,103 @@
   .essay-reader :is(a, button) { transition: none; }
 }
 
+/* Rich Markdown stays within the reading column, even on small screens. */
+.essay-prose :is(h3,h4,h5,h6) {
+  margin: 1.55em 0 .55em;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: start;
+}
+.essay-prose h3 { font-size: 1.25em; }
+.essay-prose h4 { font-size: 1.1em; }
+.essay-prose hr { border-top: 1px solid var(--line); margin-block: 2em; }
+:is(.essay-prose, .essay-notes) a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+:is(.essay-prose, .essay-notes) a:hover { text-decoration-thickness: 2px; }
+.essay-prose :is(ul,ol) {
+  margin: .85em 0;
+  padding-inline-start: 1.6em;
+  list-style: disc;
+  text-align: start;
+}
+.essay-prose ol { list-style-type: decimal; }
+.essay-prose li ul { list-style-type: circle; }
+.essay-prose li > :is(ul,ol) { margin-block: .25em; }
+.essay-prose li + li { margin-top: .3em; }
+.essay-prose li::marker { color: var(--link); }
+.essay-prose li.essay-task { list-style: none; }
+.essay-task input { margin-inline: -1.32em .55em; width: .86em; height: .86em; accent-color: var(--accent); }
+.essay-task > p:first-of-type, .essay-notes > ol > li > p:last-of-type { display: inline; }
+.essay-prose :is(li,blockquote) p+p { margin-top: .65em; }
+.essay-prose blockquote > p { margin: 0; }
+.essay-prose blockquote > p+p { margin-top: .6em; }
+.essay-table {
+  margin-block: 1.4em;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.essay-table table {
+  width: 100%;
+  font-size: .87em;
+  line-height: 1.6;
+  text-align: start;
+}
+.essay-table :is(th,td) {
+  padding: .7em 1em;
+  min-width: min(8em, 36vw);
+  overflow-wrap: break-word;
+}
+.essay-table th { background: var(--card); font-weight: 600; }
+.essay-table td { border-top: 1px solid var(--line); }
+.essay-table :is(th,td) + :is(th,td) { border-inline-start: 1px solid var(--line); }
+.essay-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--card) 40%, transparent); }
+.essay-prose a img { display: block; max-width: 100%; height: auto; }
+.essay-prose .zoom-trigger { text-decoration: none; }
+.essay-prose figcaption { font-family: var(--sans); line-height: 1.6; }
+.diagram-loading, .diagram-error > p {
+  color: var(--muted);
+  font: 400 14px/1.65 var(--sans);
+  padding: 1em;
+  background: var(--card);
+  border-radius: 6px;
+}
+.diagram-loading { padding-block: 3em; text-align: center; }
+.diagram-error { margin-block: 1.5em; }
+.diagram-error .essay-code { margin-top: .5em; }
+
+.math-block {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.15em 0;
+  padding: .4em .1em;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.math-block > .katex-display { margin: 0; min-width: max-content; }
+.math-inline {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  text-align: start;
+  line-height: 1.45;
+}
+.math-inline .katex { font-size: 1.08em; }
+.math-error {
+  color: var(--link);
+  font: .86em/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .math-block .katex { font-size: 1.12em; }
+}

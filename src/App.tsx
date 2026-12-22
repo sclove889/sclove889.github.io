@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Copy, Crosshair, Moon, Rss, Search, Sun, X } from 'lucide-react'
-import { content as c, posts, topics, volumes, type Post } from './content'
+import { content as c, diagramGuide, posts, topics, volumes, type Post } from './content'
 import { readerStorage, sizes, themes } from './data/readerStorage'
 import Figure from './Figure'
 import SocialLinks from './SocialLinks'
@@ -236,8 +236,9 @@ export default function App() {
   const [page,encoded='']=hash.replace(/^#\/?/,'').split('/')
   let param = encoded
   try { param = decodeURIComponent(encoded) } catch { /* Ignore invalid URL fragments. */ }
-  const current=(Object.hasOwn(c.nav,page) || page==='post')?page:'home'
-  const post=posts.find(p=>p.slug===param) || posts[0]
+  const guide=page==='examples' && param==='diagrams'
+  const current=guide?'post':(Object.hasOwn(c.nav,page) || page==='post')?page:'home'
+  const post=guide ? diagramGuide : posts.find(p=>p.slug===param) || posts[0]
   useEffect(()=>{
     const go=()=>{route(location.hash);showFeed(false)}
     window.addEventListener('hashchange',go)
@@ -256,7 +257,7 @@ export default function App() {
         current==='archive'? <Archive/> :
         current==='tags'? <Tags selected={topics.includes(param)?param:''}/> :
         current==='about'? <About rss={openFeed}/> :
-        current==='now'? <Now/> : post ? <Reader key={post.slug} post={post}/> : <Home/>}
+        current==='now'? <Now/> : post ? <Reader key={guide ? page : post.slug} post={post} guide={guide}/> : <Home/>}
     </main>
     <footer className="shell"><Logo/><p>{ui.footer}</p>
       <SocialLinks/>

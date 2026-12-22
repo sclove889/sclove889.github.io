@@ -1,3 +1,4 @@
+import diagramGuideSource from './content/examples/diagrams.md?raw'
 import githubIcon from './icons/github.svg'
 import bilibiliIcon from './icons/bilibili.svg'
 import wechatIcon from './icons/wechat.svg'
@@ -38,6 +39,8 @@ function parsePost(raw: string, sample: boolean): Post {
     figureKey: figureKey as Post['figureKey'], excerpt, caption, body: match[2].trim()
   }
 }
+// A reference page for the handbook, kept out of the archive, tags and RSS.
+export const diagramGuide = parsePost(diagramGuideSource, true)
 const examples = import.meta.glob<string>('./content/posts/*.md', { query: '?raw', import: 'default', eager: true })
 const published = import.meta.glob<string>('./content/published/*.md', { query: '?raw', import: 'default', eager: true })
 const byNumber = (a: Post, b: Post) => b.issueNum - a.issueNum
