@@ -210,7 +210,7 @@ $$=\mathbb{E}_{\pi}[R_t+\gamma G_{t+1}\mid S_t]$$
 
 $$=\mathbb{E}_{\pi}[R_t\mid S_t]+\gamma\mathbb{E}_{\pi}[G_{t+1}\mid S_t]$$(期望的线性性质)
 
-$$=\mathbb{E}_{\pi}[R_t\mid S_t]+\gamma\,\mathbb{E}_{\pi}\Big[\underbrace{\mathbb{E}_{\pi}[G_{t+1}\mid S_{t+1}]}_{\text{内层}}\;\Big|\;S_t\Big]$$（全期望公式和马尔可夫性质）[^2]
+$$=\mathbb{E}_{\pi}[R_t\mid S_t]+\gamma\,\mathbb{E}_{\pi}\Big[\underbrace{\mathbb{E}_{\pi}[G_{t+1}\mid S_{t+1}]}_{\text{内层}}\;\Big|\;S_t\Big]$$（全期望公式）[^2]
 
 [^2]: 直观：要知道从 $t$ 看 $G_{t+1}$ 的期望，可以先看“假如下一状态是 $S_{t+1}$ 时期望多少”，再对 $S_{t+1}$ 按转移概率平均
 
