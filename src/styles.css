@@ -62,7 +62,7 @@ button, a, input, textarea {outline-offset:4px}
 .masthead h1 span{display:block;white-space:nowrap}
 .masthead h1 em {font:italic 400 1.18em/.75 'Newsreader',serif;color:var(--link);margin-inline:.035em .13em;vertical-align:-.035em}
 .byline {font:600 14px/1.6 var(--sans)}
-.bio {font-size:27px;line-height:1.3;color:var(--muted);margin-top:12px}
+.bio {font-size:clamp(16px,1.55vw,19px);line-height:1.75;text-wrap:pretty;color:var(--muted);margin-top:12px}
 .text-link,.solid {display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;font:500 13px/1.4 var(--sans);color:var(--link)}
 .text-link,.ledger h3 a,.feature h2 a,.credits {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.23em;text-decoration-color:transparent}
 .text-link:hover,.ledger h3 a:hover,.feature h2 a:hover,.credits:hover {text-decoration-color:currentColor}
