@@ -9,8 +9,16 @@ import Reader from './Reader'
 const { links, home, ui, reader, archive } = c
 type Page = keyof typeof c.nav
 
+function Brand({ display = false }: { display?: boolean }) {
+  const index = c.brand.indexOf('C')
+  if (index < 0) return <>{c.brand}</>
+  const suffix = c.brand.slice(index + 1)
+  return <>{c.brand.slice(0, index)}<b className="brand-c">C</b>{display ?
+    <>{suffix.slice(0, 1)}<wbr/><span>{suffix.slice(1)}</span></> : suffix}</>
+}
+
 function Logo() {
-  return <a className="wordmark" href={links.home}><Crosshair size={19} strokeWidth={1.35}/><span>{c.brand}</span></a>
+  return <a className="wordmark" href={links.home}><Crosshair size={19} strokeWidth={1.35}/><span><Brand/></span></a>
 }
 
 function Header({ current, rss }: { current: string; rss: () => void }) {
@@ -81,12 +89,11 @@ function NowPreview() {
 function Home() {
   const p = posts.find(entry => entry.slug === c.first) ?? posts[0]
   if (!p) return <PageHeading title={c.brand} intro={ui.byline}/>
-  const [before,after] = c.brand.split('C')
   return <>
     <div className="hero">
       <section className="masthead">
         <div className="eyebrow">{home.kicker}</div>
-        <h1 aria-label={c.brand}>{after ? <>{before}<em>C</em>{after.slice(0,1)}<wbr/><span>{after.slice(1)}</span></> : c.brand}</h1>
+        <h1 aria-label={c.brand}><Brand display/></h1>
         <p className="byline">{ui.byline}</p>
         {c.bio && <p className="bio">{c.bio}</p>}
         {posts.length > 1 && <a className="text-link down" href="#latest" onClick={ev=>{

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Check, Copy, X } from 'lucide-react'
+import { Check, Copy, Download, X } from 'lucide-react'
 import { content } from './content'
 
 const { social } = content
@@ -34,19 +34,29 @@ function WeChat() {
       onClick={() => { setStatus('copy'); dialog.current?.showModal() }}>
       <Mark icon={wechat.icon}/>
     </button>
-    <dialog className="wechat-dialog" ref={dialog} aria-labelledby="wechat-title"
+    <dialog className="wechat-dialog" ref={dialog} aria-labelledby="wechat-title" aria-describedby="wechat-hint"
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <div>
         <div className="flex items-center justify-between">
           <h2 id="wechat-title"><Mark icon={wechat.icon}/>{wechat.label}</h2>
           <button type="button" aria-label={wechat.close} onClick={() => dialog.current?.close()}><X size={19}/></button>
         </div>
-        <p>{wechat.hint}</p>
-        <strong>{wechat.name}</strong>
-        <button type="button" className="solid" onClick={copyName}>
-          {status==='done' ? <Check size={16}/> : <Copy size={16}/>}
-          <span aria-live="polite">{wechat[status]}</span>
-        </button>
+        <a className="wechat-qr" href={wechat.qr} target="_blank" rel="noopener noreferrer" title={wechat.view}>
+          <img src={wechat.qr} width={1067} height={1422} loading="lazy" alt={wechat.name + '微信公众号二维码'}/>
+        </a>
+        <div className="wechat-options">
+          <p id="wechat-hint">{wechat.hint}</p>
+          {status === 'manual' && <strong>{wechat.name}</strong>}
+          <div className="wechat-actions">
+            <a className="solid" href={wechat.qr} download={wechat.name + '-公众号二维码.jpg'}>
+              <Download size={16}/>{wechat.save}
+            </a>
+            <button type="button" className="text-link" onClick={copyName}>
+              {status==='done' ? <Check size={16}/> : <Copy size={16}/>}
+              <span aria-live="polite">{wechat[status]}</span>
+            </button>
+          </div>
+        </div>
       </div>
     </dialog>
   </>

@@ -173,7 +173,9 @@ projects: [
 | 关于页的两段文字 | `about` 下的 `paragraphs`。首页简介和关于页独立维护。 |
 | 站名 | `const brand`。同时检查 [index.html](index.html) 的 `title`、首页红色 C 的断行和公众号名。 |
 | GitHub、B 站、小红书 | `social` 下的 `github.href`、`bilibili.href`、`redNote.href`，填写以 `https://` 开头的个人主页网址。 |
-| 微信公众号 | `social` 下的 `wechat.name`。点微信图标会弹出名称，访客可以复制后到微信搜索。 |
+| 微信公众号 | `social` 下的 `wechat.name` 控制复制的名称。点微信图标可以直接扫码、保存二维码或复制公众号名。 |
+
+**更换公众号二维码**。把新的 JPG 图片命名为 `wechat-qr.jpg`，打开 [src/images/](src/images/)，点 **Add file → Upload files**，上传同名文件并提交到 `main`。发布后打开博客，点页脚的微信图标，扫码核对公众号。图上的名称与头像来自图片，改名时请同时更新图片和 `wechat.name`。
 
 主页和文章页共用同一个页脚。RSS 图标打开可复制的 XML 预览。网站没有邮件订阅表单，阅读主题和字号保存在读者自己的浏览器里。
 

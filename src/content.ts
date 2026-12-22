@@ -1,6 +1,7 @@
 import githubIcon from './icons/github.svg'
 import bilibiliIcon from './icons/bilibili.svg'
 import wechatIcon from './icons/wechat.svg'
+import wechatQr from './images/wechat-qr.jpg'
 import redNoteIcon from './icons/xiaohongshu.svg'
 import { readerLabels } from './readerLabels'
 
@@ -81,7 +82,8 @@ export const content = {
     bilibili: { label: '哔哩哔哩（B 站）', icon: bilibiliIcon, href: 'https://space.bilibili.com/483321111' },
     wechat: {
       label: '微信公众号', icon: wechatIcon, name: '小C的一亩三分地',
-      hint: '在微信里搜索下方名称，选择「公众号」即可找到我。',
+      qr: wechatQr, view: '查看二维码原图', save: '保存二维码',
+      hint: '用微信扫码，或保存后在「扫一扫」中选择相册。',
       copy: '复制公众号名称', done: '已复制', manual: '请长按或选中名称复制', close: '关闭',
     },
     redNote: { label: '小红书', icon: redNoteIcon, href: 'https://www.xiaohongshu.com/user/profile/674a658d000000001d02d601' },
@@ -101,7 +103,7 @@ export const content = {
     ],
     caption: '另一张工作台。屏幕亮着，手边有书和一杯茶。',
     colophon: '关于本站', build: '文章以 Markdown 文件保存，插图用 SVG 绘制。中文使用设备自带黑体，西文字体随网页加载，阅读偏好只留在你的浏览器里。',
-    fonts: [['黑体','中文标题与正文'],['Inter','西文与导航'],['Newsreader','刊名斜体字母'],['JetBrains Mono','代码与刊号']],
+    fonts: [['黑体','中文标题与正文'],['Inter','西文、刊名与导航'],['JetBrains Mono','代码与刊号']],
     credits: '设计与字体许可',
   },
   now: {
