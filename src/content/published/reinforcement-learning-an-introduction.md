@@ -200,7 +200,7 @@ $$\mathbb{E}_{\pi}[G_{t+1}\mid S_t=s] = \sum_{G_{t+1}} p(G_{t+1}\mid S_t=s)\cdot
 
 $$\begin{aligned} v_{\pi}(s) &= \mathbb{E}_{\pi}[R_t \mid S_t=s] + \gamma \mathbb{E}_{\pi}[G_{t+1} \mid S_t=s] \\ &= \sum_{a,s'}\pi(a\mid s)p(s'\mid s,a)r(s,a,s') + \gamma\sum_{a,s'}\pi(a\mid s)p(s'\mid s,a)v_{\pi}(s') \\ &= \sum_{a,s'}\pi(a\mid s)p(s'\mid s,a)\left\{r(s,a,s')+\gamma v_{\pi}(s')\right\} \end{aligned}$$
 
-贝尔曼方程是表示状态s的价值函数和下一个可能的状态s′的价值函数之间关系的式子。贝尔曼方程对所有状态s和任意固定的平稳马尔可夫策略π都成立。
+贝尔曼方程是表示状态s的价值函数和下一个可能的状态s′的价值函数之间关系的式子。贝尔曼方程在有限MDP对所有状态s和任意策略π都成立。
 
 ### 推导贝尔曼期望方程
 
