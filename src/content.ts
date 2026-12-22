@@ -58,7 +58,7 @@ const location = '中国'
 
 export const content = {
   sample: '示例', sampleByline: '示例文章', first: 'first-page',
-  brand, author, location, bio: '我是 ShiCe，对世界保持好奇，对技术保持热情。喜欢把复杂的问题拆开研究，再用简单的语言讲给别人听。这里收录我的探索、实践，以及一路走来的思考。偶尔也聊聊技术之外的生活。',
+  brand, author, location, bio: '我是 ShiCe，对世界充满好奇，对技术保持热情。喜欢把复杂的问题拆开研究，再用简单的语言讲给别人听。这里收录我的探索、实践，以及一路走来的思考。偶尔也聊聊技术之外的生活。',
   links: {
     home: '#/home', archive: '#/archive', tags: '#/tags', about: '#/about', now: '#/now',
     post: (slug: string) => '#/post/' + slug,
