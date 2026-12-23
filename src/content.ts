@@ -98,7 +98,7 @@ export const content = {
     search: '搜索标题、标签或正文…', all: '全部', volumes: '全部卷', byVolume: '按卷筛选', byTopic: '按标签筛选',
     empty: '没有找到符合条件的文章。', clear: '清除筛选',
   },
-  tags: { title: '标签', intro: '挑一个话题，看看收在它下面的文字。', all: '全部话题' },
+  tags: { title: '话题', intro: '挑一个话题，看看收在它下面的文字。', all: '全部话题' },
   about: {
     title: '关于 ' + author,
     intro: '这里是「' + brand + '」。',
