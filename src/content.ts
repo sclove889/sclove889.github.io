@@ -5,46 +5,14 @@ import wechatIcon from './icons/wechat.svg'
 import wechatQr from './images/wechat-qr.jpg'
 import redNoteIcon from './icons/xiaohongshu.svg'
 import { readerLabels } from './readerLabels'
+import { author, brand, byNumber, feedUrl, parsePost, postPath, site } from './journal'
 
-export interface Post {
-  slug: string
-  title: string
-  volume: string
-  issueNum: number
-  readingMins: number
-  tags: string[]
-  series: string
-  seriesPart: number
-  cover?: string
-  figureKey: 'train' | 'press' | 'compass' | 'bench' | 'studio'
-  excerpt: string
-  caption: string
-  sample: boolean
-  body: string
-}
+export type { Post } from './journal'
 
-// The journal uses flat YAML fields and inline tag lists.
-function parsePost(raw: string, sample: boolean): Post {
-  const match = raw.replace(/\r/g, '').trim().match(/^---\n([\s\S]*?)\n---\n([\s\S]+)$/)
-  if (!match) throw new Error('Missing Markdown front matter')
-  const fields = Object.fromEntries(match[1].split('\n').filter(Boolean).map(line => {
-    const at = line.indexOf(':')
-    return [line.slice(0,at).trim(), line.slice(at+1).trim().replace(/^(['"])(.*)\1$/, '$2')]
-  }))
-  const { slug, title, volume, issueNum, readingMins, tags, series, seriesPart, cover, figureKey, excerpt, caption } = fields
-  if (!slug || !title || !Number(issueNum) || !tags || !volume) throw new Error('Invalid post: ' + slug)
-  return {
-    sample, slug, title, volume, issueNum: Number(issueNum), readingMins: Number(readingMins),
-    tags: tags.replace(/^\[|\]$/g,'').split(',').map(s => s.trim().replace(/['"]/g,'')),
-    series: series || '', seriesPart: Number(seriesPart) || 0,
-    cover, figureKey: (figureKey || 'bench') as Post['figureKey'], excerpt, caption, body: match[2].trim()
-  }
-}
 // A reference page for the handbook, kept out of the archive, tags and RSS.
 export const diagramGuide = parsePost(diagramGuideSource, true)
 const examples = import.meta.glob<string>('./content/posts/*.md', { query: '?raw', import: 'default', eager: true })
 const published = import.meta.glob<string>('./content/published/*.md', { query: '?raw', import: 'default', eager: true })
-const byNumber = (a: Post, b: Post) => b.issueNum - a.issueNum
 const originals = Object.values(published).map(raw => parsePost(raw,false)).sort(byNumber)
 export const posts = [...originals, ...Object.values(examples).map(raw => parsePost(raw,true)).sort(byNumber)]
 export const volumes = [...new Set(posts.map(p => p.volume))]
@@ -52,8 +20,6 @@ export const volumes = [...new Set(posts.map(p => p.volume))]
 export const topics = [...new Set(posts.flatMap(p => p.tags))]
 
 const hasSamples = posts.some(p => p.sample)
-const brand = '小C的一亩三分地'
-const author = 'ShiCe'
 const location = '中国'
 
 export const content = {
@@ -61,18 +27,18 @@ export const content = {
   brand, author, location, bio: '我是 ShiCe，对世界充满好奇，对技术保持热情。喜欢把复杂的问题拆开研究，再用简单的语言讲给别人听。这里收录我的探索、实践，以及一路走来的思考。偶尔也聊聊技术之外的生活。',
   links: {
     home: '#/home', archive: '#/archive', tags: '#/tags', about: '#/about', now: '#/now',
-    post: (slug: string) => '#/post/' + slug,
+    post: postPath,
     tag: (name: string) => '#/tags/' + encodeURIComponent(name),
     credits: './credits.txt',
     template: '',
-    site: 'https://sclove889.github.io/',
+    site, feedUrl,
   },
   nav: { home: '首页', archive: '归档', tags: '标签', about: '关于', now: '近况' },
   ui: {
     skip: '跳到正文', nav: '主导航', theme: '阅读主题', size: '正文字号',
     themes: { paper: '纸白', sepia: '暖黄', dark: '夜间' },
     sizes: { sm: '小号字', md: '标准字号', lg: '大号字' },
-    feed: '预览 RSS 订阅源', footer: author + ' · ' + location,
+    feed: '复制 RSS 订阅链接', footer: author + ' · ' + location,
     byline: '文 / ' + author, open: '阅读', template: 'Template by VibeFather',
     feedName: 'RSS', count: (n: number) => '共 ' + n + ' 篇',
   },
@@ -129,5 +95,9 @@ export const content = {
     ],
   },
   reader: readerLabels,
-  rss: { title: 'RSS 订阅源', hint: '这里列出全部文章的 XML 内容，可复制到剪贴板。', copy: '复制 XML', done: '已复制', manual: '请手动复制已选内容', close: '关闭', description: author + '的个人博客' },
+  rss: {
+    title: 'RSS 订阅', hint: '在 RSS 阅读器中选择「添加订阅」，粘贴下方链接。',
+    address: 'RSS 订阅链接', copy: '复制链接', done: '链接已复制', manual: '请手动复制下方链接。',
+    source: '查看订阅源', close: '关闭',
+  },
 }

@@ -1,6 +1,6 @@
 # 小C的一亩三分地 · 博客维护手册
 
-[打开博客](https://sclove889.github.io/) · [查文章](https://sclove889.github.io/#/archive) · [新建文章](https://github.com/sclove889/sclove889.github.io/new/main/src/content/published) · [编辑站点资料](https://github.com/sclove889/sclove889.github.io/edit/main/src/content.ts) · [查看发布进度](https://github.com/sclove889/sclove889.github.io/actions/workflows/pages.yml)
+[打开博客](https://sclove889.github.io/) · [RSS 订阅](https://sclove889.github.io/rss.xml) · [查文章](https://sclove889.github.io/#/archive) · [新建文章](https://github.com/sclove889/sclove889.github.io/new/main/src/content/published) · [编辑站点资料](https://github.com/sclove889/sclove889.github.io/edit/main/src/content.ts) · [查看发布进度](https://github.com/sclove889/sclove889.github.io/actions/workflows/pages.yml)
 
 **平时用浏览器就能维护。** 登录有写入权限的 GitHub 账号，确认分支是 `main`。每篇文章对应一个 `.md` 文件。保存到 `main` 后，GitHub 会自动生成并发布网站，无需再上传文件。
 
@@ -14,6 +14,7 @@
 | 找文章、改标题、改正文 | [正式文章目录](src/content/published/) |
 | 修改精选《写在第一页》 | [编辑文章](https://github.com/sclove889/sclove889.github.io/edit/main/src/content/published/first-page.md) |
 | 换精选、改简介、更新近况或社交账号 | [编辑 src/content.ts](https://github.com/sclove889/sclove889.github.io/edit/main/src/content.ts) |
+| 告诉读者如何订阅新文章 | [RSS 订阅与更新](#rss) |
 | 检查发布、查失败原因 | [Actions → Publish journal](https://github.com/sclove889/sclove889.github.io/actions/workflows/pages.yml) |
 | 找回删掉的文件，查看以前的版本 | [main 提交历史](https://github.com/sclove889/sclove889.github.io/commits/main/) |
 
@@ -75,7 +76,7 @@ caption: 工作台上的一台小终端。
 | `series`、`seriesPart` | 单篇文章留空系列名、序号填 `0`。连载文章填相同系列名，例如 `AI 入门`，序号依次填 `1`、`2`、`3`，阅读页自动生成导航。 |
 | `cover` | 可选的首页精选封面。例如把动图放到 `public/images/cartpole.gif`，写 `cover: /images/cartpole.gif`。也可以填 HTTPS 图片直链。封面完整显示，保留 GIF 动画。 |
 | `figureKey` | 用于正文内置插图和备用封面。`press` 压书机、`train` 列车、`compass` 罗盘、`bench` 终端、`studio` 书桌。 |
-| `excerpt` | 一两句摘要，用在首页、归档、阅读页和 RSS 预览中。 |
+| `excerpt` | 一两句摘要，用在首页、归档、阅读页和 RSS 订阅源中。 |
 | `caption` | 精选封面的图注。正文内置插图 `![](figure)` 的方括号留空时也会使用它。 |
 
 ### 正文写法
@@ -276,7 +277,7 @@ sequenceDiagram
 
 1. 打开[正式目录](src/content/published/)。点进文件，先核对 `title` 和 `slug`。如果正是首页精选，建议先按第 4 节换好精选。
 2. 点文件右上角 **… → Delete file**。核对路径，填写提交说明，点 **Commit changes** 提交到 `main`。
-3. 等发布成功，在归档里搜索原标题确认下线。旧链接会显示文章归档，标签、系列、相关文章和 RSS 预览会重新计算。
+3. 等发布成功，在归档里搜索原标题确认下线。旧链接会显示文章归档，标签、系列、相关文章和 RSS 订阅源会重新计算。已被阅读器保存的副本可能仍会保留。
 
 如果只剩一篇文章，它会同时出现在首页精选和「最新文章」里，文章页的「相关文章」会暂时隐藏。删除公开文件后，过去的提交仍可能包含原文。
 
@@ -313,19 +314,36 @@ projects: [
 
 ## 5. 改作者信息和页脚账号
 
-这些设置也在 [src/content.ts](src/content.ts)。修改后按第 6 节发布。
+站名、署名和网站地址由网页与 RSS 共用，保存在 [src/journal.ts](src/journal.ts)。其他信息在 [src/content.ts](src/content.ts)。修改后按第 6 节发布。
 
 | 想修改的内容 | 在文件中找什么 |
 | --- | --- |
-| 署名、所在地、首页简介 | `const author`、`const location`、`bio:`。简介填 `''` 即隐藏。 |
+| 署名、所在地、首页简介 | 署名在 `journal.ts` 的 `const author`，所在地和简介在 `content.ts` 的 `const location` 和 `bio:`。简介填 `''` 即隐藏。 |
 | 关于页的两段文字 | `about` 下的 `paragraphs`。首页简介和关于页独立维护。 |
-| 站名 | `const brand`。同时检查 [index.html](index.html) 的 `title`、首页红色 C 的断行和公众号名。 |
+| 站名 | `journal.ts` 的 `const brand`。同时检查 [index.html](index.html) 的 `title`、首页红色 C 的断行和公众号名。 |
 | GitHub、B 站、小红书 | `social` 下的 `github.href`、`bilibili.href`、`redNote.href`，填写以 `https://` 开头的个人主页网址。 |
 | 微信公众号 | `social` 下的 `wechat.name` 控制复制的名称。点微信图标可以直接扫码、保存二维码或复制公众号名。 |
 
 **更换公众号二维码**。把新的 JPG 图片命名为 `wechat-qr.jpg`，打开 [src/images/](src/images/)，点 **Add file → Upload files**，上传同名文件并提交到 `main`。发布后打开博客，点页脚的微信图标，扫码核对公众号。图上的名称与头像来自图片，改名时请同时更新图片和 `wechat.name`。
 
-主页和文章页共用同一个页脚。RSS 图标打开可复制的 XML 预览。网站没有邮件订阅表单，阅读主题和字号保存在读者自己的浏览器里。
+主页和文章页共用同一个页脚。阅读主题和字号保存在读者自己的浏览器里。
+
+<a name="rss"></a>
+
+### RSS 订阅与更新
+
+**转给读者的订阅地址**　[https://sclove889.github.io/rss.xml](https://sclove889.github.io/rss.xml)
+
+1. 点击页首、页脚或关于页的 RSS 入口，网站会复制订阅地址。浏览器限制自动复制时，可以直接复制弹窗里选中的地址。
+2. 打开 RSS 阅读器，选择「添加订阅」，粘贴地址并确认。支持自动发现的阅读器也可以输入[博客首页](https://sclove889.github.io/)。
+3. 阅读器定期更新文章标题、摘要和标签。点击标题即可打开原文，查看公式、图片和动图。阅读器的刷新时间各不相同。
+
+**发文时无需手动更新订阅源。** 每次部署都会从 [正式文章目录](src/content/published/) 生成 `dist/rss.xml`。按刊号倒序收录全部正式文章，不受首页六篇上限或精选设置影响。示例和写作指南不进入订阅源。
+
+- 发布时间取文章文件首次加入 Git 的提交时间。修改旧文会更新标题和摘要，保留原发布时间。保留原来的 `slug`，阅读器就能通过相同的链接识别原文。
+- [构建流程](.github/workflows/pages.yml) 会获取完整 Git 历史。本地未提交的新文件没有提交记录，预览时临时使用文件的修改时间。
+- 可打开[订阅源](https://sclove889.github.io/rss.xml)检查文章条目。打开后显示 XML 或下载文件都属正常。订阅时粘贴链接即可。
+- 如更换域名，同步修改 `src/journal.ts` 中的 `site`，保留末尾的斜杠，并更新本手册中的链接。
 
 <a name="publish"></a>
 

@@ -90,7 +90,7 @@ figcaption {font:400 11px/1.55 var(--mono);color:var(--muted);padding:8px 2px 0;
 #latest {scroll-margin-top:28px}
 .ledger-top,.now h2 {border-bottom:1px solid var(--strong-line);padding-bottom:15px}
 .ledger-top {align-items:baseline}
-.ledger-top h2,.now h2,.feed h2,.about-grid h2 {font:600 36px/1.23 var(--reading);letter-spacing:-.04em}
+.ledger-top h2,.now h2,.about-grid h2 {font:600 36px/1.23 var(--reading);letter-spacing:-.04em}
 .row-entry {border-bottom:1px solid var(--line);display:grid;grid-template-columns:223px 1fr 34px;gap:20px;align-items:start;padding:20px 0}
 .row-entry .meta {margin-top:6px}
 .row-entry h3,.project h3,.shelf h3 {font:600 25px/1.44 var(--reading);letter-spacing:-.018em}
@@ -182,9 +182,18 @@ dialog.wechat-dialog {width:min(410px,calc(100% - 28px));max-height:calc(100dvh 
 dialog {margin:auto;width:min(680px,calc(100% - 32px));background:var(--paper);color:var(--ink);border-radius:8px;border:1px solid var(--line)}
 dialog::backdrop {background:#16131180}
 html:has(dialog[open]) {overflow:hidden}
-.feed {padding:clamp(18px,4vw,32px)}
-.feed p {font:400 14px/1.6 var(--sans);margin-top:10px;color:var(--muted)}
-.feed textarea {display:block;width:100%;height:42vh;resize:vertical;margin-block:18px;background:var(--card);border:1px solid var(--line);border-radius:4px;font:400 12px/1.7 var(--mono);padding:14px}
+dialog.feed-dialog {width:min(446px,calc(100% - 32px))}
+.feed {padding:clamp(18px,4vw,26px)}
+.feed h2 {display:flex;align-items:center;gap:10px;font:600 23px/1.3 var(--reading);letter-spacing:-.025em}
+.feed h2 svg {color:var(--link)}
+.feed-close {display:grid;place-items:center;width:32px;height:32px;color:var(--muted);border-radius:4px}
+.feed-close:hover {background:var(--card);color:var(--ink)}
+.feed p {font:400 14px/1.7 var(--sans);margin-top:12px;color:var(--muted)}
+.feed p[role=status] {color:var(--link);font-size:13px}
+.feed p[role=status]:empty {display:none}
+.feed input {width:100%;margin-block:16px 20px;border:1px solid var(--line);border-radius:5px;background:var(--card);font:400 clamp(10px,3.35vw,14px)/1.6 var(--mono);color:var(--ink);padding:11px 10px;cursor:text}
+.feed .solid {min-width:118px}
+.feed .solid:hover svg {transform:none}
 @media(max-width:1040px) {
  .top nav{gap:20px}
  .hero{gap:32px}
@@ -238,7 +247,7 @@ html:has(dialog[open]) {overflow:hidden}
  .spot-bottom{gap:13px}
  .feature h2{font-size:31px;margin-block:10px}
  figcaption{font-size:10px}
- .ledger-top h2,.now h2,.feed h2{font-size:27px}
+ .ledger-top h2,.now h2{font-size:27px}
  .ledger-top,.now h2{padding-bottom:12px}
  .row-entry{padding:18px 0}
  .row-entry h3{font-size:23px}

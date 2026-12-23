@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Copy, Crosshair, Moon, Rss, Search, Sun, X } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Copy, Crosshair, Moon, Rss, Search, Sun, X } from 'lucide-react'
 import { content as c, diagramGuide, posts, topics, volumes, type Post } from './content'
 import { readerStorage, sizes, themes } from './data/readerStorage'
 import { safeAddress } from './safeAddress'
@@ -46,7 +46,7 @@ function Header({ current, rss }: { current: string; rss: () => void }) {
             setSize(s); readerStorage.setSize(s)
           }}>{['A−','A','A+'][i]}</button>)}
         </div>
-        <button className="rss-icon" aria-label={ui.feed} title={ui.feed} onClick={rss}><Rss size={16}/></button>
+        <button className="rss-icon" aria-label={ui.feed} title={ui.feed} aria-haspopup="dialog" onClick={rss}><Rss size={16}/></button>
       </div>
     </div>
   </header>
@@ -188,7 +188,7 @@ function About({rss}: {rss:()=>void}) {
       <aside className="card">
         <h2>{a.colophon}</h2><p>{a.build}</p>
         <ul>{a.fonts.map(([font,use])=><li key={font}><span style={{fontFamily:font}}>{font}</span>{use}</li>)}</ul>
-        <button className="text-link" onClick={rss}><Rss size={15}/>{ui.feed}<ArrowUpRight size={14}/></button>
+        <button className="text-link" aria-haspopup="dialog" onClick={rss}><Rss size={15}/>{ui.feed}<ArrowUpRight size={14}/></button>
         <a className="credits" href={links.credits} target="_blank" rel="noreferrer">{a.credits}</a>
       </aside>
     </div>
@@ -209,44 +209,58 @@ function Now() {
   </section>
 }
 
-const xmlEscape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const feed = ['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0">','  <channel>',
-  '    <title>'+xmlEscape(c.brand)+'</title>', '    <link>'+links.site+'</link>',
-  '    <description>'+xmlEscape(c.rss.description)+'</description>',
-  ...posts.flatMap(p => ['    <item>', '      <title>'+xmlEscape((p.sample?'【'+c.sample+'】':'')+p.title)+'</title>',
-    '      <link>'+links.site+links.post(p.slug)+'</link>',
-    '      <guid>'+links.site+links.post(p.slug)+'</guid>',
-    '      <description>'+xmlEscape(p.excerpt)+'</description>','    </item>']),
-  '  </channel>', '</rss>'].join('\n')
+type CopyStatus = 'copying' | 'copied' | 'manual'
 
-function Feed({close}: {close:()=>void}) {
-  const dialog=useRef<HTMLDialogElement>(null)
-  const text=useRef<HTMLTextAreaElement>(null)
-  const [label,setLabel]=useState(c.rss.copy)
-  useEffect(()=>{
-    const el=dialog.current!
+function Feed({ status, copy, close }: { status: CopyStatus; copy: () => void; close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const address = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const el = dialog.current!
     el.showModal()
-    return ()=>el.close()
-  },[])
-  const copy=async()=>{
-    try {await navigator.clipboard.writeText(feed);setLabel(c.rss.done)}
-    catch {text.current?.select();setLabel(c.rss.manual)}
-  }
-  return <dialog ref={dialog} aria-labelledby="rss-title" onCancel={close} onClick={e=>{if(e.currentTarget===e.target) close()}}>
+    return () => el.close()
+  }, [])
+  useEffect(() => {
+    if (status === 'manual') {
+      address.current?.focus()
+      address.current?.select()
+    }
+  }, [status])
+
+  return <dialog ref={dialog} className="feed-dialog" aria-labelledby="rss-title" aria-describedby="rss-hint"
+    onCancel={close} onClick={e=>{if(e.currentTarget===e.target) close()}}>
     <div className="feed">
-      <div className="flex items-center justify-between"><h2 id="rss-title">{c.rss.title}</h2>
-        <button aria-label={c.rss.close} onClick={close}><X size={21}/></button></div>
-      <p>{c.rss.hint}</p>
-      <textarea ref={text} aria-label={c.rss.title} readOnly value={feed}/>
-      <button className="solid" onClick={copy}><Copy size={16}/>{label}</button>
+      <div className="flex items-center justify-between">
+        <h2 id="rss-title"><Rss size={21}/>{c.rss.title}</h2>
+        <button className="feed-close" aria-label={c.rss.close} onClick={close}><X size={19}/></button>
+      </div>
+      <p id="rss-hint">{c.rss.hint}</p>
+      <p role="status">{status === 'manual' ? c.rss.manual : ''}</p>
+      <input ref={address} type="url" aria-label={c.rss.address} readOnly value={links.feedUrl}
+        onFocus={e=>e.currentTarget.select()} onClick={e=>e.currentTarget.select()}/>
+      <div className="flex items-center justify-between gap-2">
+        <a href="/rss.xml" target="_blank" rel="noopener noreferrer" className="text-link">
+          {c.rss.source}<ArrowUpRight size={15}/>
+        </a>
+        <button className="solid" onClick={copy} disabled={status === 'copying'} aria-live="polite">
+          {status === 'copied' ? <><Check size={16}/>{c.rss.done}</> : <><Copy size={16}/>{c.rss.copy}</>}
+        </button>
+      </div>
     </div>
   </dialog>
 }
 
 export default function App() {
   const [hash,route]=useState(location.hash)
-  const [feedOpen,showFeed]=useState(false)
-  const openFeed=()=>showFeed(true)
+  const [feedStatus, setFeedStatus] = useState<CopyStatus | null>(null)
+  const openFeed = async () => {
+    setFeedStatus('copying')
+    try {
+      await navigator.clipboard.writeText(links.feedUrl)
+      setFeedStatus(s => s && 'copied')
+    } catch {
+      setFeedStatus(s => s && 'manual')
+    }
+  }
   const [page,encoded='']=hash.replace(/^#\/?/,'').split('/')
   let param = encoded
   try { param = decodeURIComponent(encoded) } catch { /* Ignore invalid URL fragments. */ }
@@ -254,7 +268,7 @@ export default function App() {
   const post=guide ? diagramGuide : posts.find(p=>p.slug===param)
   const current=guide || page==='post' ? (post ? 'post' : 'archive') : Object.hasOwn(c.nav,page) ? page : 'home'
   useEffect(()=>{
-    const go=()=>{route(location.hash);showFeed(false)}
+    const go=()=>{route(location.hash);setFeedStatus(null)}
     window.addEventListener('hashchange',go)
     return ()=>window.removeEventListener('hashchange',go)
   },[])
@@ -275,9 +289,9 @@ export default function App() {
     </main>
     <footer className="shell"><Logo/><p>{ui.footer}</p>
       <SocialLinks/>
-      <button onClick={openFeed} className="text-link footer-rss" title={ui.feed}><Rss size={14}/>{ui.feedName}</button>
+      <button onClick={openFeed} className="text-link footer-rss" title={ui.feed} aria-haspopup="dialog"><Rss size={14}/>{ui.feedName}</button>
       {links.template && <a href={links.template}>{ui.template}</a>}
     </footer>
-    {feedOpen && <Feed close={()=>showFeed(false)}/>}
+    {feedStatus && <Feed status={feedStatus} copy={openFeed} close={()=>setFeedStatus(null)}/>}
   </>
 }
