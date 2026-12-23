@@ -72,6 +72,10 @@ button, a, input, textarea {outline-offset:4px}
 .solid {background:var(--accent);border-radius:4px;min-height:41px;color:#160d08;padding:10px 14px;font-weight:600}
 [data-theme=sepia] .solid{color:#fff}
 .solid:hover {background:var(--ink);color:var(--paper)}
+/* Extend the title link to the card edges, keeping each separate link on top. */
+.row-entry,.feature {position:relative;isolation:isolate}
+.row-entry h3 a::after,.feature h2 a::after {content:'';position:absolute;inset:0}
+.row-entry .tags a,.row-entry .arrow-link,.feature figure a,.feature .solid {position:relative;z-index:1}
 .feature {padding:11px 11px 0}
 .feature figure a,.feature svg:not(.lucide),.about-grid figure svg{display:block;width:100%;border-radius:4px}
 .feature figure svg,.about-grid figure svg {aspect-ratio:2/1}
