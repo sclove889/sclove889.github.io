@@ -1,43 +1,27 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-
-// Keep the renderer and math fonts out of articles that don't contain formulas.
-async function loadKatex() {
-  const [{ default: katex }] = await Promise.all([
-    import('katex'), import('katex/dist/katex.min.css'),
-  ])
-  return katex
-}
-
-let engine: ReturnType<typeof loadKatex> | undefined
+// Bundle both with the page so a failed follow-up request can't break every formula.
+import katex from 'katex'
+import 'katex/dist/katex.min.css'
 
 type FormulaProps = { source: string; display?: boolean; grouped?: boolean }
 
 export default function Formula({ source, display = false, grouped = false }: FormulaProps) {
   const target = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = target.current!
-    let cancelled = false
-    async function typeset() {
-      el.classList.remove('math-error')
-      el.removeAttribute('title')
+    el.classList.remove('math-error')
+    el.removeAttribute('title')
+    try {
+      katex.render(source, el, {
+        displayMode: display, output: 'htmlAndMathml',
+        throwOnError: true, trust: false, maxSize: 30,
+      })
+    } catch {
       el.textContent = source
-      try {
-        const katex = await (engine ??= loadKatex())
-        if (cancelled) return
-        katex.render(source, el, {
-          displayMode: display, output: 'htmlAndMathml',
-          throwOnError: true, trust: false, maxSize: 30,
-        })
-      } catch {
-        if (cancelled) return
-        el.textContent = source
-        el.title = '公式未能显示，请检查 LaTeX 语法或刷新页面重试。'
-        el.classList.add('math-error')
-      }
+      el.title = '公式未能显示，请检查 LaTeX 语法或刷新页面重试。'
+      el.classList.add('math-error')
     }
-    typeset()
-    return () => { cancelled = true }
   }, [source, display])
 
   return <span ref={target} className={display ? 'math-block' : 'math-inline'} tabIndex={display && !grouped ? 0 : undefined}/>

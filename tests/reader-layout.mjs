@@ -17,12 +17,22 @@ const body = [
 ].join('\n\n')
 
 async function check(browser, url, width) {
-  const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
+  const mobile = width < 600
+  const page = await browser.newPage({
+    viewport: { width, height: 900 }, reducedMotion: 'reduce', isMobile: mobile, hasTouch: mobile,
+  })
   // Substitute only the guide's Markdown in this browser, leaving the app and the published files intact.
   const fixture = '---\nslug: test\ntitle: 排版测试\nvolume: Guide\nissueNum: 1\nreadingMins: 1\ntags: [测试]\n---\n' + body
   await page.route('**/src/content/examples/diagrams.md*', route => route.fulfill({
     contentType: 'text/javascript', body: 'export default ' + JSON.stringify(fixture),
   }))
+  if (mobile) {
+    // Opening an article must still typeset math if follow-up KaTeX requests fail.
+    await page.goto(url + '#/home')
+    await page.locator('.ledger').first().waitFor()
+    await page.route(/\/katex[./-]/i, route =>
+      route.request().resourceType() === 'font' ? route.continue() : route.abort())
+  }
   await page.goto(url + '#/examples/diagrams')
   const toggle = page.locator('.toc-toggle')
   for (const expanded of [true, false]) {
@@ -31,8 +41,11 @@ async function check(browser, url, width) {
     assert.equal(await page.locator('.toc-sections button:visible').count(), expanded ? 2 : 0)
   }
   await page.locator('.term-key').waitFor()
-  await page.waitForFunction(() => document.querySelectorAll('.math-block .katex').length === 2 &&
-    document.querySelectorAll('.inline-steps .math-inline .katex').length === 2)
+  await page.waitForFunction(() => [...document.querySelectorAll('.math-inline, .math-block')]
+    .every(el => el.querySelector('.katex-html') || el.classList.contains('math-error')))
+  assert.equal(await page.locator('.math-error').count(), 0, 'Formula fell back to raw LaTeX')
+  assert.equal(await page.locator('.math-block .katex').count(), 2)
+  assert.equal(await page.locator('.inline-steps .math-inline .katex').count(), 2)
   await page.evaluate(() => document.fonts.ready)
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
   const m = await page.evaluate(() => {
