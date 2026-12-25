@@ -16,6 +16,7 @@ const body = [
   '\u200b\t\t        ①\t   +$\\gamma$       ·      ②',
   '![](/images/layout-test.svg)',
   '![配图说明](/images/layout-test.svg)',
+  '间距样例甲\n\n间距样例乙\n\n\n间距样例丙\n\n\n\n间距样例丁',
 ].join('\n\n')
 
 async function check(browser, url, width) {
@@ -88,6 +89,26 @@ async function check(browser, url, width) {
   assert.equal(m.key.length, 5)
   assert(m.below, 'Term key is not below the expression')
   for (const i of [0, 1, 2, 4]) near(m.key[i], m.target[i], '①+γ·②'[i])
+
+  // Measure the text itself so padding and collapsed margins are both accounted for.
+  const samples = page.locator('.essay-prose p').filter({ hasText: /^间距样例/ })
+  assert.equal(await samples.count(), 4)
+  for (const [i, size] of ['sm', 'md', 'lg'].entries()) {
+    await page.locator('.sizes button').nth(i).click()
+    await page.waitForFunction(value => document.documentElement.dataset.size === value, size)
+    const { tops, line, gap } = await samples.evaluateAll(ps => {
+      const style = getComputedStyle(ps[0])
+      const tops = ps.map(p => {
+        const range = document.createRange()
+        range.selectNodeContents(p)
+        return range.getBoundingClientRect().top
+      })
+      return { tops, line: parseFloat(style.lineHeight), gap: parseFloat(style.marginBottom) }
+    })
+    for (let n = 1; n <= 3; n++) {
+      near(tops[n] - tops[n - 1], gap + n * line, size + ' blank lines: ' + n)
+    }
+  }
 
   // A short viewport exposes letterboxing when the preview is capped by vh.
   await page.setViewportSize({ width, height: 640 })

@@ -200,15 +200,33 @@ export function EssayBody({ post, parsed }: EssayProps) {
     }
   }
 
-  // Definitions are rendered elsewhere and don't interrupt a derivation.
-  const blocks = tree.children.filter(n => n.type !== 'definition' && n.type !== 'footnoteDefinition')
+  // Count the lines between source blocks, never newlines inside code or math.
+  // Definitions render elsewhere, so their own lines do not become whitespace.
+  const blocks: RootContent[] = []
+  const extra: number[] = []
+  let previousEnd = 0, pending = 0
+  for (const block of tree.children) {
+    if (block.position) {
+      if (previousEnd) pending += Math.max(0, block.position.start.line - previousEnd - 2)
+      previousEnd = block.position.end.line
+    }
+    if (block.type === 'definition' || block.type === 'footnoteDefinition') continue
+    extra.push(blocks.length ? pending : 0)
+    blocks.push(block)
+    pending = 0
+  }
   const body: ReactNode[] = []
   for (let i = 0; i < blocks.length; i++) {
+    if (extra[i]) {
+      body.push(<div key={'gap-' + i} className="essay-blank-lines" aria-hidden="true"
+        data-source-line={blocks[i].position?.start.line} data-blank-lines={extra[i]}
+        style={{height: extra[i] + 'lh'}}/>)
+    }
     // Match the continuation to the rendered label even when fonts or zoom change.
     const lead = inlineStep(blocks[i], post.body)
     if (lead && /[：:]$/.test(lead.label)) {
       const steps = [lead]
-      for (let j = i + 1; j < blocks.length; j++) {
+      for (let j = i + 1; j < blocks.length && !extra[j]; j++) {
         const step = inlineStep(blocks[j], post.body)
         if (!step || !indent.test(step.label)) break
         steps.push(step)
@@ -234,7 +252,7 @@ export function EssayBody({ post, parsed }: EssayProps) {
     }
     const rows = [first]
     if (first.source.includes('=') && !first.source.includes('\\begin{')) {
-      while (i + rows.length < blocks.length) {
+      while (i + rows.length < blocks.length && !extra[i + rows.length]) {
         const next = equationLine(blocks[i + rows.length], post.body)
         if (!next || !/^\s*=/.test(next.source)) break
         rows.push(next)
@@ -244,7 +262,7 @@ export function EssayBody({ post, parsed }: EssayProps) {
       body.push(render(blocks[i], i))
       continue
     }
-    const key = termKey(blocks[i + rows.length])
+    const key = extra[i + rows.length] ? undefined : termKey(blocks[i + rows.length])
     body.push(<EquationGroup key={i} termKey={key} rows={rows.map(({source, note}) => ({
       source, note: note.length ? note.map((n, k) => render(n, k)) : null,
     }))}/>)
