@@ -14,6 +14,8 @@ const body = [
   '$$V_\\pi(s) = \\mathbb{E}_\\pi [G_t | S_t = s]$$',
   '\u200b\t  $$= \\mathbb{E}_\\pi [R_t | S_t = s] + \\gamma \\mathbb{E}_\\pi [G_{t+1} | S_t = s]$$（期望的线性性质，分别计算即时奖励的期望和下一步回报的期望）',
   '\u200b\t\t        ①\t   +$\\gamma$       ·      ②',
+  '![](/images/layout-test.svg)',
+  '![配图说明](/images/layout-test.svg)',
 ].join('\n\n')
 
 async function check(browser, url, width) {
@@ -21,10 +23,14 @@ async function check(browser, url, width) {
   const page = await browser.newPage({
     viewport: { width, height: 900 }, reducedMotion: 'reduce', isMobile: mobile, hasTouch: mobile,
   })
-  // Substitute only the guide's Markdown in this browser, leaving the app and the published files intact.
+  // Keep the guide and its artwork independent of the published posts.
   const fixture = '---\nslug: test\ntitle: 排版测试\nvolume: Guide\nissueNum: 1\nreadingMins: 1\ntags: [测试]\n---\n' + body
   await page.route('**/src/content/examples/diagrams.md*', route => route.fulfill({
     contentType: 'text/javascript', body: 'export default ' + JSON.stringify(fixture),
+  }))
+  await page.route('**/images/layout-test.svg', route => route.fulfill({
+    contentType: 'image/svg+xml',
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="100%" height="100%" fill="navy"/></svg>',
   }))
   if (mobile) {
     // Opening an article must still typeset math if follow-up KaTeX requests fail.
@@ -82,6 +88,33 @@ async function check(browser, url, width) {
   assert.equal(m.key.length, 5)
   assert(m.below, 'Term key is not below the expression')
   for (const i of [0, 1, 2, 4]) near(m.key[i], m.target[i], '①+γ·②'[i])
+
+  // A short viewport exposes letterboxing when the preview is capped by vh.
+  await page.setViewportSize({ width, height: 640 })
+  const figures = page.locator('.essay-prose figure.article-image')
+  assert.equal(await figures.count(), 2)
+  for (const [index, caption] of ['', '配图说明'].entries()) {
+    const figure = figures.nth(index)
+    const image = figure.locator('img')
+    await image.scrollIntoViewIfNeeded()
+    await image.evaluate(img => img.decode())
+    assert.deepEqual(await figure.locator('figcaption').allTextContents(), caption ? [caption] : [])
+    const frame = await figure.boundingBox()
+    const pic = await image.boundingBox()
+    if (caption) {
+      const label = await figure.locator('figcaption').boundingBox()
+      assert(label.height > 0 && label.y >= pic.y + pic.height - 1, 'Caption overlaps image')
+    } else {
+      near(pic.height, pic.width * 2 / 3, 'image aspect ratio')
+      near(frame.width, pic.width, 'blank image sides')
+      near(frame.height, pic.height, 'blank image footer')
+    }
+    await image.click()
+    const dialog = page.locator('dialog.zoom-dialog[open]')
+    await dialog.locator('img').evaluate(img => img.decode())
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+  }
   console.log('PASS reader layout', width)
   await page.close()
 }

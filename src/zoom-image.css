@@ -39,6 +39,30 @@ button.zoom-trigger > span > svg, .zoom-fallback[role] > svg { width: 18px; heig
   margin-right: 58px;
 }
 .essay-prose figure .zoom-trigger > span { background: transparent; }
+/* Standalone artwork without a caption follows the text column at its own ratio. */
+.essay-prose .article-image:has(> .zoom-trigger:only-child) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.essay-prose .article-image > .zoom-trigger:only-child {
+  position: relative;
+  margin-bottom: 0;
+  overflow: hidden;
+  background: transparent;
+}
+.essay-prose .article-image > .zoom-trigger:only-child > img {
+  height: auto;
+  max-height: none;
+}
+.essay-prose .article-image > .zoom-trigger:only-child > span {
+  background: var(--paper);
+}
+@media (hover: hover) {
+  .essay-prose .article-image > .zoom-trigger:only-child:not(:hover, :focus-visible) > span {
+    opacity: 0;
+  }
+}
 .zoom-fallback {
   display: flex;
   justify-content: center;
