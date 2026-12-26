@@ -13,6 +13,11 @@
   object-fit: contain;
   display: block;
 }
+/* 插图-地图之外.png follows the column width even on short screens. */
+.article-image > .zoom-trigger > img[src$="/images/%E6%8F%92%E5%9B%BE-%E5%9C%B0%E5%9B%BE%E4%B9%8B%E5%A4%96.png"] {
+  height: auto;
+  max-height: none;
+}
 .zoom-trigger > span {
   position: absolute;
   right: 8px;
